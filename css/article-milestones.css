@@ -1,0 +1,100 @@
+#blog-article-milestones {
+  --milestone-border: #dfe5eb;
+  --milestone-surface: #f6f8fa;
+  --milestone-muted: #687888;
+  --milestone-accent: #2375a9;
+  max-width: 900px;
+  margin: 12px auto;
+  color: var(--font-color, #353c43);
+  line-height: 1.55;
+}
+
+html[data-theme="dark"] #blog-article-milestones {
+  --milestone-border: #373e46;
+  --milestone-surface: #20242a;
+  --milestone-muted: #abb7c4;
+  --milestone-accent: #91c9ee;
+}
+
+#blog-article-milestones * { box-sizing: border-box; }
+#blog-article-milestones .milestones-summary {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 24px 36px;
+  padding: 20px 24px;
+  background: var(--milestone-surface);
+  border: 1px solid var(--milestone-border);
+  border-radius: 10px;
+}
+#blog-article-milestones .milestones-total { display: grid; gap: 3px; min-width: 140px; }
+#blog-article-milestones .milestones-total-number {
+  font-size: 2.5em;
+  line-height: 1.15;
+  color: var(--milestone-accent);
+  font-variant-numeric: tabular-nums;
+}
+#blog-article-milestones .milestones-target { flex: 1 1 240px; min-width: 0; }
+#blog-article-milestones .milestones-target-line {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 6px 12px;
+}
+#blog-article-milestones .milestones-muted,
+#blog-article-milestones .milestones-status { color: var(--milestone-muted); font-size: .9em; }
+#blog-article-milestones .milestones-progress {
+  display: block;
+  width: 100%;
+  height: 9px;
+  margin-top: 10px;
+  border: none;
+  border-radius: 5px;
+  background: var(--milestone-border);
+  accent-color: var(--milestone-accent);
+  overflow: hidden;
+}
+#blog-article-milestones .milestones-progress::-webkit-progress-bar { background: var(--milestone-border); }
+#blog-article-milestones .milestones-progress::-webkit-progress-value { background: var(--milestone-accent); border-radius: 5px; }
+#blog-article-milestones .milestones-progress::-moz-progress-bar { background: var(--milestone-accent); border-radius: 5px; }
+#article-container #blog-article-milestones h2.milestones-heading { padding: 0; margin: 28px 0 10px; font-size: 1.25em; }
+#article-container #blog-article-milestones h2.milestones-heading::before { display: none; }
+#blog-article-milestones .milestones-row {
+  display: grid;
+  grid-template-columns: minmax(106px, 132px) minmax(0, 1fr);
+  align-items: center;
+  gap: 12px;
+  padding: 14px 0;
+  border-bottom: 1px solid var(--milestone-border);
+}
+#blog-article-milestones .milestones-rank {
+  color: var(--milestone-accent);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+#blog-article-milestones .milestones-article { display: grid; gap: 4px; min-width: 0; }
+#blog-article-milestones .milestones-link {
+  color: var(--font-color, #353c43);
+  font-weight: 500;
+  text-decoration: none;
+  overflow-wrap: anywhere;
+}
+#blog-article-milestones .milestones-link:hover { color: var(--milestone-accent); text-decoration: underline; }
+#blog-article-milestones .milestones-status { margin: 24px 0; text-align: center; }
+#blog-article-milestones .milestones-retry {
+  padding: 5px 12px;
+  margin-left: 8px;
+  color: inherit;
+  font: inherit;
+  border: 1px solid var(--milestone-border);
+  border-radius: 6px;
+  background: var(--milestone-surface);
+  cursor: pointer;
+}
+#blog-article-milestones :is(a,button):focus-visible { outline: 2px solid var(--milestone-accent); outline-offset: 2px; }
+@media (max-width: 480px) {
+  #blog-article-milestones .milestones-summary { padding: 16px; gap: 16px; }
+  #blog-article-milestones .milestones-row { grid-template-columns: minmax(76px, 90px) minmax(0, 1fr); gap: 8px; padding: 12px 0; }
+}

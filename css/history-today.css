@@ -1,0 +1,115 @@
+#blog-history-today,
+#blog-history-sidebar {
+  --history-border: #dfe5eb;
+  --history-muted: #687888;
+  --history-surface: #f6f8fa;
+  --history-accent: #2375a9;
+  color: var(--font-color, #353c43);
+  line-height: 1.55;
+}
+
+html[data-theme="dark"] :is(#blog-history-today, #blog-history-sidebar) {
+  --history-border: #373e46;
+  --history-muted: #abb7c4;
+  --history-surface: #20242a;
+  --history-accent: #91c9ee;
+}
+
+#blog-history-today *,
+#blog-history-sidebar * { box-sizing: border-box; }
+
+#blog-history-today { max-width: 900px; margin: 0 auto; }
+#blog-history-today .history-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin: 12px 0 20px;
+}
+#blog-history-today .history-date-controls {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+#blog-history-today :is(.history-button, .history-select) {
+  min-height: 40px;
+  padding: 6px 12px;
+  border: 1px solid var(--history-border);
+  border-radius: 6px;
+  background: var(--history-surface);
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+#blog-history-today .history-date-controls .history-button {
+  min-width: 40px;
+  font-size: 1.25em;
+  line-height: 1;
+}
+#blog-history-today .history-date-controls .history-select {
+  font-size: 1.1em;
+  font-weight: 600;
+}
+#blog-history-today .history-button:hover { color: var(--history-accent); border-color: var(--history-accent); }
+#blog-history-today :is(button,select):focus-visible { outline: 2px solid var(--history-accent); outline-offset: 2px; }
+#blog-history-today .history-filter {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 16px;
+  justify-content: space-between;
+  align-items: center;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--history-border);
+}
+#blog-history-today .history-filter select { width: min(360px, 100%); min-width: 0; text-overflow: ellipsis; }
+#blog-history-today .history-year-header {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding: 16px 0 7px;
+  border-bottom: 1px solid var(--history-border);
+}
+#article-container #blog-history-today h2.history-year-title {
+  padding: 0;
+  margin: 0;
+  font-size: 1.25em;
+  line-height: 1.5;
+}
+#article-container #blog-history-today h2.history-year-title::before { display: none; }
+#blog-history-today .history-year-count { margin-left: auto; color: var(--history-muted); white-space: nowrap; }
+#blog-history-today .history-post { padding: 10px 0; border-bottom: 1px solid var(--history-border); }
+#blog-history-today .history-post:last-child { border-bottom: none; }
+#blog-history-today .history-post-path { margin-top: 3px; font-size: .85em; color: var(--history-muted); overflow-wrap: anywhere; }
+#blog-history-today .history-muted,
+#blog-history-today .history-summary,
+#blog-history-sidebar .history-muted { color: var(--history-muted); font-size: .9em; }
+:is(#blog-history-today, #blog-history-sidebar) .history-post-link {
+  display: block;
+  color: var(--font-color, #353c43);
+  text-decoration: none;
+  overflow-wrap: anywhere;
+}
+:is(#blog-history-today, #blog-history-sidebar) .history-post-link:hover { color: var(--history-accent); text-decoration: underline; }
+#blog-history-today .history-post-link { font-weight: 500; }
+#blog-history-today .history-status { color: var(--history-muted); text-align: center; margin: 32px 0; }
+#blog-history-today .history-status button { margin-left: 8px; }
+#blog-history-sidebar .history-sidebar-date { color: var(--history-muted); margin-bottom: 8px; }
+#blog-history-sidebar .history-sidebar-year { color: var(--history-muted); font-size: .85em; margin-top: 9px; }
+#blog-history-sidebar .history-post-link { margin: 5px 0; }
+#blog-history-sidebar .history-sidebar-link {
+  display: block;
+  font-size: .9em;
+  color: var(--history-accent);
+  border-top: 1px solid var(--history-border);
+  padding-top: 9px;
+  margin-top: 11px;
+}
+@media (max-width: 480px) {
+  #blog-history-today .history-toolbar { gap: 8px; }
+  #blog-history-today .history-date-controls { width: 100%; justify-content: space-between; gap: 5px; }
+  #blog-history-today .history-date-controls select { flex: 1; min-width: 0; padding: 5px; }
+  #blog-history-today .history-filter { align-items: flex-start; flex-direction: column; }
+  #blog-history-today .history-filter select { width: 100%; }
+}

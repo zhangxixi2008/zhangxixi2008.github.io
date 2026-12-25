@@ -1,0 +1,474 @@
+<!DOCTYPE html><html lang="zh-CN" data-theme="light"><head><meta charset="UTF-8"><meta http-equiv="X-UA-Compatible" content="IE=edge"><meta name="viewport" content="width=device-width, initial-scale=1.0,viewport-fit=cover"><title>[ICPC Daily Practice 27] 图连通性基础算法 | zhangxixi的博客</title><meta name="author" content="zhangxixi"><meta name="copyright" content="zhangxixi"><meta name="format-detection" content="telephone=no"><meta name="theme-color" content="#ffffff"><meta name="description" content="[ICPC Daily Practice 27] 图连通性基础算法  12.25 训练： 主题：图连通性基础算法 内容：  无向图连通问题：重新推导了割点和桥、点双和边双、圆方树 有向图连通问题：重新推导了Tarjian、Kosaraju算法，并推导了拓扑序性质、强连通增广定理。2-Sat开了个头   重构图联通知识体系  无向图连通性 我们现在开始重新梳理一遍无向图相关内容。 割点和桥 首先我们">
+<meta property="og:type" content="article">
+<meta property="og:title" content="[ICPC Daily Practice 27] 图连通性基础算法">
+<meta property="og:url" content="http://zhangxixi.top/post/3494188598">
+<meta property="og:site_name" content="zhangxixi的博客">
+<meta property="og:description" content="[ICPC Daily Practice 27] 图连通性基础算法  12.25 训练： 主题：图连通性基础算法 内容：  无向图连通问题：重新推导了割点和桥、点双和边双、圆方树 有向图连通问题：重新推导了Tarjian、Kosaraju算法，并推导了拓扑序性质、强连通增广定理。2-Sat开了个头   重构图联通知识体系  无向图连通性 我们现在开始重新梳理一遍无向图相关内容。 割点和桥 首先我们">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://raw.githubusercontent.com/zhangxixi2008/img/main/2027Q120261225220653497.png">
+<meta property="article:published_time" content="2026-12-25T14:07:00.000Z">
+<meta property="article:modified_time" content="2026-12-25T14:12:48.136Z">
+<meta property="article:author" content="zhangxixi">
+<meta property="article:tag" content="2sat">
+<meta property="article:tag" content="SCC">
+<meta property="article:tag" content="Tarjian">
+<meta property="article:tag" content="割点">
+<meta property="article:tag" content="图论">
+<meta property="article:tag" content="圆方树">
+<meta property="article:tag" content="桥">
+<meta property="article:tag" content="点双">
+<meta property="article:tag" content="缩点">
+<meta property="article:tag" content="边双">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:image" content="https://raw.githubusercontent.com/zhangxixi2008/img/main/2027Q120261225220653497.png"><script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "[ICPC Daily Practice 27] 图连通性基础算法",
+  "url": "http://zhangxixi.top/post/3494188598",
+  "image": "https://raw.githubusercontent.com/zhangxixi2008/img/main/2027Q120261225220653497.png",
+  "datePublished": "2026-12-25T14:07:00.000Z",
+  "dateModified": "2026-12-25T14:12:48.136Z",
+  "author": [
+    {
+      "@type": "Person",
+      "name": "zhangxixi",
+      "url": "http://zhangxixi.top"
+    }
+  ]
+}</script><link rel="shortcut icon" href="/img/avatar.png"><link rel="canonical" href="http://zhangxixi.top/post/3494188598"><link rel="preconnect" href="//cdn.jsdelivr.net"/><link rel="preconnect" href="//www.clarity.ms"/><link rel="preconnect" href="//busuanzi.ibruce.info"/><link rel="stylesheet" href="/css/index.css?v=5.5.5-b1"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@7.1.0/css/all.min.css"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/node-snackbar@0.1.16/dist/snackbar.min.css" media="print" onload="this.media='all'"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fancyapps/ui@6.1.9/dist/fancybox/fancybox.min.css" media="print" onload="this.media='all'"><script>
+    (() => {
+      
+    const saveToLocal = {
+      set: (key, value, ttl) => {
+        if (!ttl) return
+        const expiry = Date.now() + ttl * 86400000
+        localStorage.setItem(key, JSON.stringify({ value, expiry }))
+      },
+      get: key => {
+        const itemStr = localStorage.getItem(key)
+        if (!itemStr) return undefined
+        const { value, expiry } = JSON.parse(itemStr)
+        if (Date.now() > expiry) {
+          localStorage.removeItem(key)
+          return undefined
+        }
+        return value
+      }
+    }
+
+    window.btf = {
+      saveToLocal,
+      getScript: (url, attr = {}) => new Promise((resolve, reject) => {
+        const script = document.createElement('script')
+        script.src = url
+        script.async = true
+        Object.entries(attr).forEach(([key, val]) => script.setAttribute(key, val))
+        script.onload = script.onreadystatechange = () => {
+          if (!script.readyState || /loaded|complete/.test(script.readyState)) resolve()
+        }
+        script.onerror = reject
+        document.head.appendChild(script)
+      }),
+      getCSS: (url, id) => new Promise((resolve, reject) => {
+        const link = document.createElement('link')
+        link.rel = 'stylesheet'
+        link.href = url
+        if (id) link.id = id
+        link.onload = link.onreadystatechange = () => {
+          if (!link.readyState || /loaded|complete/.test(link.readyState)) resolve()
+        }
+        link.onerror = reject
+        document.head.appendChild(link)
+      }),
+      addGlobalFn: (key, fn, name = false, parent = window) => {
+        if (!false && key.startsWith('pjax')) return
+        const globalFn = parent.globalFn || {}
+        globalFn[key] = globalFn[key] || {}
+        globalFn[key][name || Object.keys(globalFn[key]).length] = fn
+        parent.globalFn = globalFn
+      }
+    }
+  
+      
+      const activateDarkMode = () => {
+        document.documentElement.setAttribute('data-theme', 'dark')
+        if (document.querySelector('meta[name="theme-color"]') !== null) {
+          document.querySelector('meta[name="theme-color"]').setAttribute('content', '#0d0d0d')
+        }
+      }
+      const activateLightMode = () => {
+        document.documentElement.setAttribute('data-theme', 'light')
+        if (document.querySelector('meta[name="theme-color"]') !== null) {
+          document.querySelector('meta[name="theme-color"]').setAttribute('content', '#ffffff')
+        }
+      }
+
+      btf.activateDarkMode = activateDarkMode
+      btf.activateLightMode = activateLightMode
+
+      const theme = saveToLocal.get('theme')
+    
+          theme === 'dark' ? activateDarkMode() : theme === 'light' ? activateLightMode() : null
+        
+      
+      const asideStatus = saveToLocal.get('aside-status')
+      if (asideStatus !== undefined) {
+        document.documentElement.classList.toggle('hide-aside', asideStatus === 'hide')
+      }
+    
+      
+    const detectApple = () => {
+      if (/iPad|iPhone|iPod|Macintosh/.test(navigator.userAgent)) {
+        document.documentElement.classList.add('apple')
+      }
+    }
+    detectApple()
+  
+    })()
+  </script><script>(function(c,l,a,r,i,t,y){
+    c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+    t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+    y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+})(window, document, "clarity", "script", "xfiga2r6c8");
+</script><script>const GLOBAL_CONFIG = {
+  root: '/',
+  algolia: undefined,
+  localSearch: {"path":"/search.json","preload":false,"top_n_per_article":1,"unescape":false,"pagination":{"enable":false,"hitsPerPage":8},"languages":{"hits_empty":"未找到符合您查询的内容：${query}","hits_stats":"共找到 ${hits} 篇文章"}},
+  translate: {"defaultEncoding":2,"translateDelay":0,"msgToTraditionalChinese":"繁","msgToSimplifiedChinese":"简"},
+  highlight: {"plugin":"highlight.js","highlightCopy":true,"highlightLang":true,"highlightHeightLimit":350,"highlightFullpage":true,"highlightMacStyle":true},
+  copy: {
+    success: '复制成功',
+    error: '复制失败',
+    noSupport: '浏览器不支持'
+  },
+  relativeDate: {
+    homepage: false,
+    post: false
+  },
+  runtime: '天',
+  dateSuffix: {
+    just: '刚刚',
+    min: '分钟前',
+    hour: '小时前',
+    day: '天前',
+    month: '个月前'
+  },
+  copyright: undefined,
+  lightbox: 'fancybox',
+  Snackbar: {"chs_to_cht":"已切换为繁体中文","cht_to_chs":"已切换为简体中文","day_to_night":"已切换为深色模式","night_to_day":"已切换为浅色模式","bgLight":"#49b1f5","bgDark":"#1f1f1f","position":"bottom-left"},
+  infinitegrid: {
+    js: 'https://cdn.jsdelivr.net/npm/@egjs/infinitegrid@4.13.0/dist/infinitegrid.min.js',
+    buttonText: '加载更多'
+  },
+  isPhotoFigcaption: false,
+  islazyloadPlugin: false,
+  isAnchor: false,
+  percent: {
+    toc: true,
+    rightside: false,
+  },
+  autoDarkmode: false
+}</script><script id="config-diff">var GLOBAL_CONFIG_SITE = {
+  title: '[ICPC Daily Practice 27] 图连通性基础算法',
+  isHighlightShrink: false,
+  isToc: true,
+  pageType: 'post'
+}</script><link rel="stylesheet" href="/css/custom.css"><link rel="stylesheet" href="/css/history-today.css"><link rel="stylesheet" href="/css/article-milestones.css"><script src="https://cdn.jsdelivr.net/npm/echarts@6.1.0/dist/echarts.min.js"></script><meta name="generator" content="Hexo 8.1.2"></head><body><div id="loading-box"><div class="loading-left-bg"></div><div class="loading-right-bg"></div><div class="spinner-box"><div class="configure-border-1"><div class="configure-core"></div></div><div class="configure-border-2"><div class="configure-core"></div></div><div class="loading-word">加载中...</div></div></div><script>(()=>{
+  const $loadingBox = document.getElementById('loading-box')
+  const $body = document.body
+  const preloader = {
+    endLoading: () => {
+      if ($loadingBox.classList.contains('loaded')) return
+      $body.style.overflow = ''
+      $loadingBox.classList.add('loaded')
+    },
+    initLoading: () => {
+      $body.style.overflow = 'hidden'
+      $loadingBox.classList.remove('loaded')
+    }
+  }
+
+  preloader.initLoading()
+
+  if (document.readyState === 'complete') {
+    preloader.endLoading()
+  } else {
+    window.addEventListener('load', preloader.endLoading)
+    document.addEventListener('DOMContentLoaded', preloader.endLoading)
+    // Add timeout protection: force end after 7 seconds
+    setTimeout(preloader.endLoading, 7000)
+  }
+
+  if (false) {
+    btf.addGlobalFn('pjaxSend', preloader.initLoading, 'preloader_init')
+    btf.addGlobalFn('pjaxComplete', preloader.endLoading, 'preloader_end')
+  }
+})()</script><div class="bg-animation" id="web_bg" style="background-image: url(https://i.loli.net/2019/09/09/5oDRkWVKctx2b6A.png);"></div><div id="sidebar"><div id="menu-mask"></div><div id="sidebar-menus"><div class="avatar-img text-center"><img src="/img/avatar.png" onerror="this.onerror=null;this.src='/img/friend_404.gif'" alt="avatar"/ loading='lazy'></div><div class="site-data text-center"><a href="/archives/"><div class="headline">文章</div><div class="length-num">956</div></a><a href="/tags/"><div class="headline">标签</div><div class="length-num">911</div></a><a href="/categories/"><div class="headline">分类</div><div class="length-num">77</div></a></div><div class="menus_items"><div class="menus_item"><a class="site-page" href="/"><i class="fa-fw fas fa-home"></i><span> Home</span></a></div><div class="menus_item"><a class="site-page" href="/categories/"><i class="fa-fw fa fa-th-large"></i><span> Categories</span></a></div><div class="menus_item"><a class="site-page" href="/tags/"><i class="fa-fw fa fa-tags"></i><span> Tags</span></a></div><div class="menus_item"><a class="site-page" href="/archives/"><i class="fa-fw fa fa-archive"></i><span> Archives</span></a></div><div class="menus_item"><a class="site-page" href="/about/"><i class="fa-fw fa fa-user"></i><span> About</span></a></div><div class="menus_item"><a class="site-page" href="/charts/"><i class="fa-fw fa fa-chart-bar"></i><span> Statistic</span></a></div><div class="menus_item"><span class="site-page group"><i class="fa-fw fas fa-compass"></i><span> Explore</span><i class="fas fa-chevron-down"></i></span><ul class="menus_item_child"><li><a class="site-page child" href="/history/"><i class="fa-fw fas fa-history"></i><span> 历史上的今天</span></a></li><li><a class="site-page child" href="/milestones/"><i class="fa-fw fas fa-flag-checkered"></i><span> 文章里程碑</span></a></li></ul></div></div></div></div><div class="post" id="body-wrap"><header class="post-bg" id="page-header" style="background-image: url(https://raw.githubusercontent.com/zhangxixi2008/img/main/2027Q120261225220653497.png);"><nav id="nav"><span id="blog-info"><a class="nav-site-title" href="/"><span class="site-name">zhangxixi的博客</span></a><a class="nav-page-title" href="/"><span class="site-name">[ICPC Daily Practice 27] 图连通性基础算法</span><span class="site-name"><i class="fa-solid fa-circle-arrow-left"></i><span>  返回首页</span></span></a></span><div id="menus"><div id="search-button"><span class="site-page social-icon search"><i class="fas fa-search fa-fw"></i><span> 搜索</span></span></div><div class="menus_items"><div class="menus_item"><a class="site-page" href="/"><i class="fa-fw fas fa-home"></i><span> Home</span></a></div><div class="menus_item"><a class="site-page" href="/categories/"><i class="fa-fw fa fa-th-large"></i><span> Categories</span></a></div><div class="menus_item"><a class="site-page" href="/tags/"><i class="fa-fw fa fa-tags"></i><span> Tags</span></a></div><div class="menus_item"><a class="site-page" href="/archives/"><i class="fa-fw fa fa-archive"></i><span> Archives</span></a></div><div class="menus_item"><a class="site-page" href="/about/"><i class="fa-fw fa fa-user"></i><span> About</span></a></div><div class="menus_item"><a class="site-page" href="/charts/"><i class="fa-fw fa fa-chart-bar"></i><span> Statistic</span></a></div><div class="menus_item"><span class="site-page group"><i class="fa-fw fas fa-compass"></i><span> Explore</span><i class="fas fa-chevron-down"></i></span><ul class="menus_item_child"><li><a class="site-page child" href="/history/"><i class="fa-fw fas fa-history"></i><span> 历史上的今天</span></a></li><li><a class="site-page child" href="/milestones/"><i class="fa-fw fas fa-flag-checkered"></i><span> 文章里程碑</span></a></li></ul></div></div><div id="toggle-menu"><span class="site-page"><i class="fas fa-bars fa-fw"></i></span></div></div></nav><div id="post-info"><h1 class="post-title">[ICPC Daily Practice 27] 图连通性基础算法</h1><div id="post-meta"><div class="meta-firstline"><span class="post-meta-date"><i class="fa-fw post-meta-icon far fa-calendar-alt"></i><span class="post-meta-label">发表于</span><time datetime="2026-12-25T14:07:00.000Z" title="发表于 2026-12-25 22:07:00">2026-12-25</time></span><span class="post-meta-categories"><span class="post-meta-separator">|</span><i class="fas fa-inbox fa-fw post-meta-icon"></i><a class="post-meta-categories" href="/categories/ACM/">ACM</a><i class="fas fa-angle-right post-meta-separator"></i><i class="fas fa-inbox fa-fw post-meta-icon"></i><a class="post-meta-categories" href="/categories/ACM/Daily-Practice/">Daily Practice</a><i class="fas fa-angle-right post-meta-separator"></i><i class="fas fa-inbox fa-fw post-meta-icon"></i><a class="post-meta-categories" href="/categories/ACM/Daily-Practice/%E7%AE%97%E6%B3%95/">算法</a></span></div><div class="meta-secondline"><span class="post-meta-separator">|</span><span class="post-meta-wordcount"><i class="far fa-file-word fa-fw post-meta-icon"></i><span class="post-meta-label">总字数:</span><span class="word-count">2.4k</span><span class="post-meta-separator">|</span><i class="far fa-clock fa-fw post-meta-icon"></i><span class="post-meta-label">阅读时长:</span><span>7分钟</span></span><span class="post-meta-separator">|</span><span class="post-meta-pv-cv" id="" data-flag-title=""><i class="far fa-eye fa-fw post-meta-icon"></i><span class="post-meta-label">浏览量:</span><span id="busuanzi_value_page_pv"><i class="fa-solid fa-spinner fa-spin"></i></span></span></div></div></div></header><main class="layout" id="content-inner"><div id="post"><article class="container post-content" id="article-container"><h1>[ICPC Daily Practice 27] 图连通性基础算法</h1>
+<blockquote>
+<p>12.25 训练：</p>
+<p>主题：图连通性基础算法</p>
+<p>内容：</p>
+<ol>
+<li>无向图连通问题：重新推导了割点和桥、点双和边双、圆方树</li>
+<li>有向图连通问题：重新推导了Tarjian、Kosaraju算法，并推导了拓扑序性质、强连通增广定理。2-Sat开了个头</li>
+</ol>
+</blockquote>
+<p><a target="_blank" rel="noopener" href="https://chatgpt.com/g/g-p-6b24c6fff1b481918aa0441bd8b4270a-icpc/c/6b2dc057-d9f4-83e8-a914-a8ffb17fb58d">重构图联通知识体系</a></p>
+<p><img src="https://raw.githubusercontent.com/zhangxixi2008/img/main/2027Q120261225220653495.png" alt="image-20261225090143896" loading='lazy'></p>
+<h2 id="无向图连通性">无向图连通性</h2>
+<p>我们现在开始重新梳理一遍无向图相关内容。</p>
+<h3 id="割点和桥">割点和桥</h3>
+<p>首先我们来看<strong>无向图的dfs树</strong>，他满足一个性质：<strong>只有树边和返祖边，没有横叉边</strong>。</p>
+<p>假设我们给每个点维护一个 <code>low[v]</code>，代表他的子树最多能返祖到那里，这个low用dp是易求的。因此我们就可以很轻松判断割点和桥了：</p>
+<ul>
+<li><strong>桥</strong>：<span class="mathjax-source">\((u,fa_u)\)</span> 是桥则 <code>dfn[u]=low[u]</code></li>
+<li><strong>割点</strong>：<span class="mathjax-source">\(u\)</span> 是割点当且仅当存在至少一个儿子 <span class="mathjax-source">\(v\)</span> 满足 <code>low[v]&lt;=dfn[u]</code>，这里需要特判根的情况。</li>
+</ul>
+<p>对于割点，假设上面 <span class="mathjax-source">\(v\)</span> 的数量有 <span class="mathjax-source">\(k_u\)</span> 个，不难发现删掉这个点后CC数量为 <span class="mathjax-source">\(k_u+1\)</span> （根节点没有+1）</p>
+<h3 id="点双和边双">点双和边双</h3>
+<p>接下来我们引入这两个概念：</p>
+<ul>
+<li><strong>边双</strong>：删一条边，两点还是联通</li>
+<li><strong>点双</strong>：删一个点，两点还是联通</li>
+</ul>
+<p>我们考虑我们在离散数学里学过等价类的概念，三个性质里，自反性和对称性显然，但我们发现<strong>边双满足传递性，点双不满足</strong></p>
+<p>这就是为什么我们<strong>边双可以直接缩点，但点双要构建圆方树</strong>的原因。</p>
+<h3 id="边双与桥树">边双与桥树</h3>
+<p>由于边双里的点构成等价类，我们不难证明，只有桥删掉之后才会不连通，因此我们得出一个求边双的做法：</p>
+<ol>
+<li>用<strong>dfs树</strong>求出所有<strong>桥</strong></li>
+<li>忽略桥再dfs一遍，求出所有<strong>点双</strong></li>
+<li>缩点，保留桥再跑一遍</li>
+</ol>
+<p>这样子我们即得到了<strong>桥树</strong>。</p>
+<h3 id="点双和圆方树">点双和圆方树</h3>
+<p>我们先证明两个东西：</p>
+<ol>
+<li>两个不同点双至多共享一个顶点</li>
+<li>一批不同的点双不可能存在首尾相连且互不相交的顶点</li>
+</ol>
+<p>证明是显然的。因此如果我们建立一个<strong>二部图</strong>，即圆点是原点，方点是点双。性质1说明不存在长为4的环，性质2说明不存在长&gt;=6的环，因此这个图不存在环，所以这是一棵树，即<strong>圆方树</strong>。</p>
+<p>我们考虑若 <code>low[v]&gt;=dfn[u]</code>，显然 <span class="mathjax-source">\(u\)</span> 就是一个点双的严格边界了。我们考虑用一个<strong>栈</strong>的过程在dfs树上来建圆方树：</p>
+<ol>
+<li>每个点第一次访问时丢到栈中</li>
+<li>如果 <code>low[v]&gt;=dfn[u]</code>，说明我们找到一个点双了</li>
+<li>在栈顶一直pop，直到把 <span class="mathjax-source">\(v\)</span> pop走，这些点构成一个点双</li>
+<li>把 <span class="mathjax-source">\(u\)</span> 也加到这个点双里</li>
+</ol>
+<p>注意，<span class="mathjax-source">\(v\)</span> pop走之后栈顶不一定是 <span class="mathjax-source">\(u\)</span>：</p>
+<p><img src="https://raw.githubusercontent.com/zhangxixi2008/img/main/2027Q120261225220653496.png" alt="image-20261225101220466" loading='lazy'></p>
+<p>这是构建圆方树的代码（GPT）：</p>
+<figure class="highlight cpp"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br></pre></td><td class="code"><pre><span class="line"><span class="function"><span class="type">void</span> <span class="title">tarjan</span><span class="params">(<span class="type">int</span> u, <span class="type">int</span> pe)</span> </span>&#123;</span><br><span class="line">    dfn[u] = low[u] = ++tim;</span><br><span class="line">    stk.<span class="built_in">push</span>(u);</span><br><span class="line"></span><br><span class="line">    <span class="keyword">for</span> (<span class="keyword">auto</span> [v, id] : G[u]) &#123;</span><br><span class="line">        <span class="keyword">if</span> (id == pe) <span class="keyword">continue</span>;</span><br><span class="line"></span><br><span class="line">        <span class="keyword">if</span> (!dfn[v]) &#123;</span><br><span class="line">            <span class="built_in">tarjan</span>(v, id);</span><br><span class="line">            low[u] = <span class="built_in">min</span>(low[u], low[v]);</span><br><span class="line"></span><br><span class="line">            <span class="keyword">if</span> (low[v] &gt;= dfn[u]) &#123;</span><br><span class="line">                ++tot;  <span class="comment">// 新建方点</span></span><br><span class="line"></span><br><span class="line">                <span class="built_in">add</span>(tot, u);</span><br><span class="line"></span><br><span class="line">                <span class="type">int</span> x;</span><br><span class="line">                <span class="keyword">do</span> &#123;</span><br><span class="line">                    x = stk.<span class="built_in">top</span>();</span><br><span class="line">                    stk.<span class="built_in">pop</span>();</span><br><span class="line">                    <span class="built_in">add</span>(tot, x);</span><br><span class="line">                &#125; <span class="keyword">while</span> (x != v);</span><br><span class="line">            &#125;</span><br><span class="line">        &#125; <span class="keyword">else</span> &#123;</span><br><span class="line">            low[u] = <span class="built_in">min</span>(low[u], dfn[v]);</span><br><span class="line">        &#125;</span><br><span class="line">    &#125;</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
+<h3 id="圆方树相关性质">圆方树相关性质</h3>
+<p>我们来推一批圆方树的性质：</p>
+<ol>
+<li>
+<p>点双个数，即<strong>方点个数最多为 <span class="mathjax-source">\(n-1\)</span></strong></p>
+<p>考虑选任意一个圆点为根，它到其他圆点的路径唯一且必然圆方交替，所以至多新增 <span class="mathjax-source">\(n-1\)</span> 个方点</p>
+</li>
+<li>
+<p><strong>割点度数至少为2</strong></p>
+<p>这个显然，且充要。甚至我们可以得到更强结论：<span class="mathjax-source">\(cc(G-u)=\deg_{BCT}(u)\)</span></p>
+</li>
+<li>
+<p><strong>（3点路径性质）对于点双任意三点 <span class="mathjax-source">\(u,v,w\)</span>，必然存在一条简单路径 <span class="mathjax-source">\(u\to w\to v\)</span></strong></p>
+</li>
+</ol>
+<p>性质3非常有用，我们在这道题中用过：<a href="https://zhangxixi.top/post/30acf8fd.html">https://zhangxixi.top/post/30acf8fd.html</a></p>
+<p>我们考虑证明。证明的思路是采用<strong>最小割</strong>，我们建立一个虚点 <span class="mathjax-source">\(t\)</span>：</p>
+<p><img src="https://raw.githubusercontent.com/zhangxixi2008/img/main/2027Q120261225220653497.png" alt="image-20261225101703327" loading='lazy'></p>
+<p>不难发现：</p>
+<ol>
+<li>加入 <span class="mathjax-source">\(t\)</span> 之后，这<strong>还是一个点双</strong></li>
+<li>考虑每个除端点点拆点来限制流量为1，根据点双定义，<strong>最小割至少为2</strong></li>
+<li>因此 <span class="mathjax-source">\(w\to t\)</span> <strong>最大流至少为2</strong>，即<strong>至少存在两条简单路径从 <span class="mathjax-source">\(w\to t\)</span></strong></li>
+<li>这两条简单路径<strong>必须分别经过 <span class="mathjax-source">\(u,v\)</span></strong></li>
+<li>因此必然存在 <span class="mathjax-source">\(u\to w\to v\)</span> 的简单路径。</li>
+</ol>
+<h2 id="有向图连通性">有向图连通性</h2>
+<p>首先分析有向图dfs树的性质：<strong>横叉边只有dfn大到dfn小的</strong>。</p>
+<p>这个证明可以看 [<a href="https://zhangxixi.top/post/398654730">ICPC Daily Practice 23] 支配树 算法学习 | zhangxixi的博客</a> 里面关于Path Lemma的部分。</p>
+<h3 id="SCC">SCC</h3>
+<p>我们来分析一下SCC的性质：</p>
+<ol>
+<li>对称性满足</li>
+<li>传递性也满足</li>
+</ol>
+<p>所以<strong>SCC是一个等价类</strong>！我们可以拿缩点来解决！</p>
+<p>假设 <span class="mathjax-source">\(r_C\)</span> 是一个SCC里dfn序最小的点，然后我们不难证明以下性质：</p>
+<ol>
+<li>SCC所有的点都是 <strong><span class="mathjax-source">\(r_C\)</span> 的后代</strong></li>
+<li>这些点肯定连在一起</li>
+</ol>
+<p>性质叫做<strong>White Path Lemma</strong></p>
+<h3 id="Tarjian">Tarjian</h3>
+<p>我们考虑维护一个dfs递归栈。</p>
+<p>按照我们上面的性质，我们希望能在 <span class="mathjax-source">\(r_C\)</span> 时得到整个SCC。假设这个点是 <span class="mathjax-source">\(u\)</span>，首先肯定得有 <span class="mathjax-source">\(dfn_u=low_u\)</span>，然后我们希望这个SCC里的点就是栈顶一直到 <span class="mathjax-source">\(v\)</span> 的点。</p>
+<p>因此首先当前我们的目的是要维护一个 <span class="mathjax-source">\(low_u\)</span>：</p>
+<ul>
+<li><span class="mathjax-source">\(low_u=dfn_n\)</span></li>
+<li><span class="mathjax-source">\(low_u=\min low_v\)</span></li>
+<li>对于横叉边 <span class="mathjax-source">\(u\to v\)</span>，<span class="mathjax-source">\(v\)</span> 满足的前提不难发现是 <strong><span class="mathjax-source">\(v\)</span> 在还栈里</strong>，因此有 <span class="mathjax-source">\(low_u=\min dfn_v\)</span></li>
+</ul>
+<p>其中对于第三点，我们把 <span class="mathjax-source">\(dfn_v\)</span> 改成 <span class="mathjax-source">\(low_v\)</span> 也是对的。</p>
+<p>接下来对于这个栈，我们发现有个性质：<strong>栈不变量</strong>。即<strong>遍历到一个点时，栈里面所有点一定能到达这个点</strong>。</p>
+<p>基于上面的分析，其实我们的做法已经比较显然了。<strong>直接在有向图dfs树上跑，维护dfs栈和low。如果dfn=low，就把栈里面所有的点直到这个点弹出作为一个SCC</strong>。由于等价类的原因，这个点可以直接弹出。</p>
+<p>然后我们就成功发明了Tarjian。</p>
+<p>这个过程其实还涉及到很多小证明。</p>
+<h3 id="拓扑序">拓扑序</h3>
+<p>这是SCC的一个小性质吧。</p>
+<p>就是说，如果我们按照上面的方式tarjian会按顺序得到一个个SCC，<strong>这些SCC的倒序一定刚好构成一个拓扑序</strong>！因此我们缩完点后就可以直接得到一个拓扑序了，不需要再拓扑排序了。</p>
+<p>因此我们可以得到一个另一个的性质：假设两个SCC满足 <span class="mathjax-source">\(A\to B\)</span>，<strong>无论选择哪个dfs生成树，一定是先形成 <span class="mathjax-source">\(B\)</span>，再形成 <span class="mathjax-source">\(A\)</span>！</strong></p>
+<h3 id="Kosaraju">Kosaraju</h3>
+<p>我们设一个 <code>fin[u]</code> 表示 <span class="mathjax-source">\(u\)</span> dfs递归结束时的End Time。</p>
+<p>设一个SCC的 <span class="mathjax-source">\(F(C)=\max_{u\in C}fin[u]\)</span>。不难证明对于两个SCC满足 <span class="mathjax-source">\(A\to B\)</span>，必然有 <span class="mathjax-source">\(F(A)&gt;F(B)\)</span></p>
+<p>因此我们可以考虑这么做：</p>
+<ol>
+<li>先dfs一遍，求出所有点的fin</li>
+<li>按照<strong>fin从大到小排序</strong>。</li>
+<li>对<strong>原图所有边取反</strong></li>
+<li>按照2中的顺序每个点直接dfs，搜过的点不搜，<strong>那样子每次搜出来的显然是一个SCC</strong></li>
+</ol>
+<p>这个证明也是比较明显的，推一推性质就能证出来。证明过程不想写出来了。</p>
+<h3 id="强连通增广定理">强连通增广定理</h3>
+<p>这个东西很酷。解决的问题很简单：<strong>一张图，要加多少条边，才能变成一个SCC？</strong></p>
+<p>考虑我们缩点后得到一个DAG，然后我们记源点（入度为0）数量 <span class="mathjax-source">\(S\)</span>，汇点为 <span class="mathjax-source">\(T\)</span>。（孤立点算两个）</p>
+<p>不难发现答案下界为 <span class="mathjax-source">\(\max(S,T)\)</span>，我们来考虑构造：</p>
+<ol>
+<li>
+<p>假设一个源点能到一个汇点，我们就连一条边，形成一个<strong>二分图</strong></p>
+</li>
+<li>
+<p>我们求这个二分图的一个<strong>极大匹配</strong>（注意不是最大匹配）</p>
+<p>极大匹配的定义是在当下不能再加任何一条边了，比如：</p>
+<p><img src="https://raw.githubusercontent.com/zhangxixi2008/img/main/2027Q120261225220653498.png" alt="image-20261225215927912" loading='lazy'></p>
+</li>
+</ol>
+<p>我们这样子构造的极大匹配有个非常优美的性质：<strong>任意一个未匹配的源点，一定无法到达任何一个未匹配的汇点</strong>。</p>
+<p>假设我们有 <span class="mathjax-source">\(k\)</span> 对匹配，我们把<strong>这 <span class="mathjax-source">\(k\)</span> 对匹配首尾相连</strong>，就可以得到一个SCC了。</p>
+<p>根据上面这个性质，我们可以发现，<strong>任何一个未匹配的源点一定可以到达一个匹配的汇点，即可以到达这个SCC上</strong>！汇点同理。那对于这个源点，我们在SCC上随便找一个点连向这个源点就行了。</p>
+<p>孤立点会被包含在那 <span class="mathjax-source">\(k\)</span> 对匹配中。</p>
+<h3 id="2-Sat">2-Sat</h3>
+<p>这个东西今天先开个头，后面再认真搞。</p>
+<p>对于每个真假运算，我们拆分两个点 <span class="mathjax-source">\(A\)</span> 和 <span class="mathjax-source">\(\neg A\)</span></p>
+<table>
+<thead>
+<tr>
+<th>约束</th>
+<th>转化</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span class="mathjax-source">\(x\lor y\)</span></td>
+<td>相当于至少一个 <span class="mathjax-source">\(\neg x\to y,\neg y\to x\)</span></td>
+</tr>
+<tr>
+<td><span class="mathjax-source">\(\neg(x\and y)\)</span></td>
+<td>至多一个 <span class="mathjax-source">\(x\to \neg y,y\to \neg x\)</span></td>
+</tr>
+<tr>
+<td><span class="mathjax-source">\(x\oplus y\)</span></td>
+<td>恰好一个，那把前两个合并就行</td>
+</tr>
+<tr>
+<td><span class="mathjax-source">\(x=y\)</span></td>
+<td><span class="mathjax-source">\(x\leftrightarrow y,x\leftrightarrow y\)</span></td>
+</tr>
+<tr>
+<td><span class="mathjax-source">\(x=1\)</span></td>
+<td><span class="mathjax-source">\(\neg x \to x\)</span>，相当于不能让 <span class="mathjax-source">\(x=0\)</span></td>
+</tr>
+<tr>
+<td><span class="mathjax-source">\(x=0\)</span></td>
+<td><span class="mathjax-source">\(x\to \neg x\)</span></td>
+</tr>
+</tbody>
+</table>
+<p>然后判断 <span class="mathjax-source">\(\neg x\)</span> 和 <span class="mathjax-source">\(x\)</span> 在不在一个SCC里就行了。</p>
+<p>构造今天累了，以后再学。</p>
+<div id="post-outdate-notice" data="{&quot;limitDay&quot;:365,&quot;messagePrev&quot;:&quot;距离上次更新已过去&quot;,&quot;messageNext&quot;:&quot;天，文章内容可能已过时。&quot;,&quot;postUpdate&quot;:&quot;2026-12-25 22:12:48&quot;}" hidden></div></article><div class="post-copyright"><div class="post-copyright__author"><span class="post-copyright-meta"><i class="fas fa-circle-user fa-fw"></i>文章作者: </span><span class="post-copyright-info"><a href="http://zhangxixi.top">zhangxixi</a></span></div><div class="post-copyright__type"><span class="post-copyright-meta"><i class="fas fa-square-arrow-up-right fa-fw"></i>文章链接: </span><span class="post-copyright-info"><a href="http://zhangxixi.top/post/3494188598">http://zhangxixi.top/post/3494188598</a></span></div><div class="post-copyright__notice"><span class="post-copyright-meta"><i class="fas fa-circle-exclamation fa-fw"></i>版权声明: </span><span class="post-copyright-info">本博客所有文章除特别声明外，均采用 <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank">CC BY-NC-SA 4.0</a> 许可协议。转载请注明来源 <a href="http://zhangxixi.top" target="_blank">zhangxixi的博客</a>！</span></div></div><div class="tag_share"><div class="post-meta__tag-list"><a class="post-meta__tags" href="/tags/%E5%9B%BE%E8%AE%BA/">图论</a><a class="post-meta__tags" href="/tags/%E5%9C%86%E6%96%B9%E6%A0%91/">圆方树</a><a class="post-meta__tags" href="/tags/%E7%BC%A9%E7%82%B9/">缩点</a><a class="post-meta__tags" href="/tags/%E8%BE%B9%E5%8F%8C/">边双</a><a class="post-meta__tags" href="/tags/Tarjian/">Tarjian</a><a class="post-meta__tags" href="/tags/%E6%A1%A5/">桥</a><a class="post-meta__tags" href="/tags/%E5%89%B2%E7%82%B9/">割点</a><a class="post-meta__tags" href="/tags/SCC/">SCC</a><a class="post-meta__tags" href="/tags/2sat/">2sat</a><a class="post-meta__tags" href="/tags/%E7%82%B9%E5%8F%8C/">点双</a></div><div class="post-share"><div class="social-share" data-image="https://raw.githubusercontent.com/zhangxixi2008/img/main/2027Q120261225220653497.png" data-sites="facebook,x,wechat,weibo,qq"></div><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/butterfly-extsrc@1.1.6/sharejs/dist/css/share.min.css" media="print" onload="this.media='all'"><script src="https://cdn.jsdelivr.net/npm/butterfly-extsrc@1.1.6/sharejs/dist/js/social-share.min.js" defer></script></div></div><nav class="pagination-post" id="pagination"><a class="pagination-related full-width" href="/post/1119824476" title="Hexo添加词云"><img class="cover" src="https://raw.githubusercontent.com/zhangxixi2008/img/main/2027Q120261225205505823.png" onerror="onerror=null;src='/img/404.png'" alt="cover of next post" loading='lazy'><div class="info text-right"><div class="info-1"><div class="info-item-1">下一篇</div><div class="info-item-2">Hexo添加词云</div></div><div class="info-2"><div class="info-item-1">Hexo添加词云 Hexo自带的tags太丑了，我们让GPT去美化一下好，然后部署就行。 方法：  给GPT发送指令 查看GPT的PR，然后自己手动Merge pull request，点Confirm merge git pull --ff-only 本地测试   感觉效果还是挺不错的。可惜我的标签体系不太完善。 学习 · 收获 · 总结 现在AI教我的学习收获总结全是和前端开发相关的，感觉好无聊。下一次让它不要再教我软件开发了。 Frontend Development  DOM: Document Object Model，把html解析成一棵树。js可以对dom操作来修改前端 D...</div></div></div></a></nav><div class="relatedPosts"><div class="headline"><i class="fas fa-thumbs-up fa-fw"></i><span>相关推荐</span></div><div class="relatedPosts-list"><a class="pagination-related" href="/post/ed139167" title="【Loj #10103. 「一本通 3.6 练习 4」电力】题解"><img class="cover" src="/page_img/p1.png" alt="cover" loading='lazy'><div class="info text-center"><div class="info-1"><div class="info-item-1"><i class="far fa-calendar-alt fa-fw"></i> 2021-11-30</div><div class="info-item-2">【Loj #10103. 「一本通 3.6 练习 4」电力】题解</div></div><div class="info-2"><div class="info-item-1"> 本文搬运自本人初中博客园博客，若图片加载不出来，可到原文查看：https://www.cnblogs.com/zhangtingxi/p/15625582.html  题目链接 首先考虑删走一个点后能增加联通块数量，则这个点一定是割点。 然后就完了啊 tarjan完（虽然我没有打tarjan）我们就分别判断每个点是不是割点。如果是看一下是否有父。统计一下即可。 要注意题目一定要割，所以如果有 \(n\) 个联通块要输出 \(n-1\)。 Code 1234567891011121314151617181920212223242526272829303132333435363738394...</div></div></div></a><a class="pagination-related" href="/post/3400fce3" title="【Loj #10099. 「一本通 3.6 例 2」矿场搭建】题解"><img class="cover" src="/page_img/p6.png" alt="cover" loading='lazy'><div class="info text-center"><div class="info-1"><div class="info-item-1"><i class="far fa-calendar-alt fa-fw"></i> 2021-12-01</div><div class="info-item-2">【Loj #10099. 「一本通 3.6 例 2」矿场搭建】题解</div></div><div class="info-2"><div class="info-item-1"> 本文搬运自本人初中博客园博客，若图片加载不出来，可到原文查看：https://www.cnblogs.com/zhangtingxi/p/15630249.html  题目链接 我们先对于有向图缩点，变成一棵树。 然后我们对于每个树上且在原图中的分割点节点所对应原图中的连通块考虑。 假设这里没有割点，很明显，只需要放2个出口即可。 如果有一个割点，说明这个点是树上的叶子节点，需要放1个出口。 如果有两个或以上的割点，无论哪个割点被割，都可以往另一个方向逃，所以这个连通块不用放。 Code 1234567891011121314151617181920212223242526272829...</div></div></div></a><a class="pagination-related" href="/post/fdf65899" title="【Loj #10104. 「一本通 3.6 练习 5」Blockade】题解"><img class="cover" src="/page_img/p15.png" alt="cover" loading='lazy'><div class="info text-center"><div class="info-1"><div class="info-item-1"><i class="far fa-calendar-alt fa-fw"></i> 2021-12-01</div><div class="info-item-2">【Loj #10104. 「一本通 3.6 练习 5」Blockade】题解</div></div><div class="info-2"><div class="info-item-1"> 本文搬运自本人初中博客园博客，若图片加载不出来，可到原文查看：https://www.cnblogs.com/zhangtingxi/p/15629936.html  题目链接 首先这个点删去之后必然与剩下 \(n-1\) 个点失去相连。 如果这个点能使其它点失去相连，说明这个点为割点。 然后统计一下每个儿子与父亲的影响即可。 Code 123456789101112131415161718192021222324252627282930313233343536373839404142434445464748495051525354555657585960616263646566676...</div></div></div></a><a class="pagination-related" href="/post/defc2e3e" title="【Loj #10102. 「一本通 3.6 练习 3」旅游航道】题解"><img class="cover" src="/page_img/p2.png" alt="cover" loading='lazy'><div class="info text-center"><div class="info-1"><div class="info-item-1"><i class="far fa-calendar-alt fa-fw"></i> 2021-11-29</div><div class="info-item-2">【Loj #10102. 「一本通 3.6 练习 3」旅游航道】题解</div></div><div class="info-2"><div class="info-item-1"> 本文搬运自本人初中博客园博客，若图片加载不出来，可到原文查看：https://www.cnblogs.com/zhangtingxi/p/15621787.html  题目链接 题目中对主要航道定义是这样的：  如果某一条航道的删除使得一些星球不能到达，那么这条航道是不能删除的，称之为「主要航道」。  这说明了什么？ 说明了主要航道就是桥。 然后题目就是求桥的个数。 模板题。 Code 12345678910111213141516171819202122232425262728293031323334353637383940414243444546474849505152535455...</div></div></div></a><a class="pagination-related" href="/post/a43507a9" title="【Loj #10100. 「一本通 3.6 练习 1」网络】题解"><img class="cover" src="/page_img/p20.png" alt="cover" loading='lazy'><div class="info text-center"><div class="info-1"><div class="info-item-1"><i class="far fa-calendar-alt fa-fw"></i> 2021-11-29</div><div class="info-item-2">【Loj #10100. 「一本通 3.6 练习 1」网络】题解</div></div><div class="info-2"><div class="info-item-1"> 本文搬运自本人初中博客园博客，若图片加载不出来，可到原文查看：https://www.cnblogs.com/zhangtingxi/p/15620690.html  题目链接 题目就是给出一幅图，求其割点个数。 由于 \(n\leqslant 100\)，所以可以暴力删点。 当然也可以跑割点。 (感谢crx老师教我割点模板) 暴力Code 1234567891011121314151617181920212223242526272829303132333435363738394041424344454647484950515253545556575859606162636465666...</div></div></div></a><a class="pagination-related" href="/post/9250c50c" title="【Loj #10098. 「一本通 3.6 例 1」分离的路径】题解"><img class="cover" src="/page_img/p5.png" alt="cover" loading='lazy'><div class="info text-center"><div class="info-1"><div class="info-item-1"><i class="far fa-calendar-alt fa-fw"></i> 2021-11-28</div><div class="info-item-2">【Loj #10098. 「一本通 3.6 例 1」分离的路径】题解</div></div><div class="info-2"><div class="info-item-1"> 本文搬运自本人初中博客园博客，若图片加载不出来，可到原文查看：https://www.cnblogs.com/zhangtingxi/p/15615609.html  题目链接 首先，环内的节点必然可以至少存在两条路径到达，所以我们不用考虑环内的节点，可以先对无向图缩点。 剩下的节点必然构成一棵树，我们只需要将叶子节点两两配对。因为这样其上面的所有父亲节点都可以通过它下面的叶子节点形成环。 Code 1234567891011121314151617181920212223242526272829303132333435363738394041424344454647484950515...</div></div></div></a></div></div></div><div class="aside-content" id="aside-content"><div class="sticky_layout"><div class="card-widget" id="card-toc"><div class="item-headline"><i class="fas fa-stream"></i><span>目录</span><span class="toc-percentage"></span></div><div class="toc-content"><ol class="toc"><li class="toc-item toc-level-1"><a class="toc-link"><span class="toc-number">1.</span> <span class="toc-text">[ICPC Daily Practice 27] 图连通性基础算法</span></a><ol class="toc-child"><li class="toc-item toc-level-2"><a class="toc-link" href="#%E6%97%A0%E5%90%91%E5%9B%BE%E8%BF%9E%E9%80%9A%E6%80%A7"><span class="toc-number">1.1.</span> <span class="toc-text">无向图连通性</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#%E5%89%B2%E7%82%B9%E5%92%8C%E6%A1%A5"><span class="toc-number">1.1.1.</span> <span class="toc-text">割点和桥</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E7%82%B9%E5%8F%8C%E5%92%8C%E8%BE%B9%E5%8F%8C"><span class="toc-number">1.1.2.</span> <span class="toc-text">点双和边双</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E8%BE%B9%E5%8F%8C%E4%B8%8E%E6%A1%A5%E6%A0%91"><span class="toc-number">1.1.3.</span> <span class="toc-text">边双与桥树</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E7%82%B9%E5%8F%8C%E5%92%8C%E5%9C%86%E6%96%B9%E6%A0%91"><span class="toc-number">1.1.4.</span> <span class="toc-text">点双和圆方树</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E5%9C%86%E6%96%B9%E6%A0%91%E7%9B%B8%E5%85%B3%E6%80%A7%E8%B4%A8"><span class="toc-number">1.1.5.</span> <span class="toc-text">圆方树相关性质</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E6%9C%89%E5%90%91%E5%9B%BE%E8%BF%9E%E9%80%9A%E6%80%A7"><span class="toc-number">1.2.</span> <span class="toc-text">有向图连通性</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#SCC"><span class="toc-number">1.2.1.</span> <span class="toc-text">SCC</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#Tarjian"><span class="toc-number">1.2.2.</span> <span class="toc-text">Tarjian</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E6%8B%93%E6%89%91%E5%BA%8F"><span class="toc-number">1.2.3.</span> <span class="toc-text">拓扑序</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#Kosaraju"><span class="toc-number">1.2.4.</span> <span class="toc-text">Kosaraju</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E5%BC%BA%E8%BF%9E%E9%80%9A%E5%A2%9E%E5%B9%BF%E5%AE%9A%E7%90%86"><span class="toc-number">1.2.5.</span> <span class="toc-text">强连通增广定理</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#2-Sat"><span class="toc-number">1.2.6.</span> <span class="toc-text">2-Sat</span></a></li></ol></li></ol></li></ol></div></div></div></div></main><footer id="footer" style="background-image: url(/img/footimg.png);"><div class="footer-other"><div class="footer-copyright"><span class="copyright">&copy;&nbsp;2025 - 2026 By zhangxixi</span><span class="framework-info"><span>框架 </span><a target="_blank" rel="noopener" href="https://hexo.io">Hexo 8.1.2</a><span class="footer-separator">|</span><span>主题 </span><a target="_blank" rel="noopener" href="https://github.com/jerryc127/hexo-theme-butterfly">Butterfly 5.5.5-b1</a></span></div><div class="footer_custom_text">你的未来定闪闪发光、光芒万丈！</div></div></footer></div><div id="rightside"><div id="rightside-config-hide"><button id="readmode" type="button" title="阅读模式"><i class="fas fa-book-open"></i></button><button id="translateLink" type="button" title="简繁转换">繁</button><button id="darkmode" type="button" title="日间和夜间模式切换"><i class="fas fa-adjust"></i></button><button id="hide-aside-btn" type="button" title="单栏和双栏切换"><i class="fas fa-arrows-alt-h"></i></button></div><div id="rightside-config-show"><button id="rightside-config" type="button" title="设置"><i class="fas fa-cog fa-spin"></i></button><button class="close" id="mobile-toc-button" type="button" title="目录"><i class="fas fa-list-ul"></i></button><button id="go-up" type="button" title="回到顶部"><span class="scroll-percent"></span><i class="fas fa-arrow-up"></i></button></div></div><div><script src="/js/utils.js?v=5.5.5-b1"></script><script src="/js/main.js?v=5.5.5-b1"></script><script src="/js/tw_cn.js?v=5.5.5-b1"></script><script src="https://cdn.jsdelivr.net/npm/@fancyapps/ui@6.1.9/dist/fancybox/fancybox.umd.min.js"></script><script src="https://cdn.jsdelivr.net/npm/node-snackbar@0.1.16/dist/snackbar.min.js"></script><div class="js-pjax"><script>(() => {
+  const loadMathjax = () => {
+    if (!window.MathJax) {
+      window.MathJax = {
+        loader: {
+          load: [
+            // Four font extension packages (optional)
+            //- '[tex]/bbm',
+            //- '[tex]/dsfont',
+            '[tex]/mhchem',
+            '[tex]/physics',
+            '[tex]/begingroup',
+            '[tex]/bboldx'
+          ],
+          paths: {
+            'mathjax-newcm': '[mathjax]/../@mathjax/mathjax-newcm-font@4.1.0',
+
+            //- // Four font extension packages (optional)
+            //- 'mathjax-bbm-extension': '[mathjax]/../@mathjax/mathjax-bbm-font-extension',
+            'mathjax-bboldx-extension': '[mathjax]/../@mathjax/mathjax-bboldx-font-extension@4.1.0',
+            //- 'mathjax-dsfont-extension': '[mathjax]/../@mathjax/mathjax-dsfont-font-extension',
+            'mathjax-mhchem-extension': '[mathjax]/../@mathjax/mathjax-mhchem-font-extension@4.1.0'
+          }
+        },
+        output: {
+          font: 'mathjax-newcm',
+        },
+        tex: {
+          inlineMath: [['\\(', '\\)']],
+          displayMath: [['\\[', '\\]']],
+          processEnvironments: false,
+          tags: 'none',
+          // Preserve traditional symbols used in older posts while enabling physics macros.
+          macros: {
+            div: '\\divisionsymbol',
+            Re: '\\mathord{\\mathfrak{R}}',
+            Im: '\\mathord{\\mathfrak{I}}'
+          },
+          packages: {
+            '[+]': [
+              'mhchem', 'physics', 'begingroup', 'bboldx'
+            ]
+          }
+        },
+        chtml: {
+          scale: 1.1
+        },
+        options: {
+          enableMenu: true,
+          menuOptions: {
+            settings: {
+              enrich: false  // Turn off Braille and voice narration text automatic generation
+            }
+          },
+          renderActions: {
+            findScript: [10, doc => {
+              for (const node of document.querySelectorAll('script[type^="math/tex"]')) {
+                const display = !!node.type.match(/; *mode=display/)
+                const math = new doc.options.MathItem(node.textContent, doc.inputJax[0], display)
+                const text = document.createTextNode('')
+                node.parentNode.replaceChild(text, node)
+                math.start = {node: text, delim: '', n: 0}
+                math.end = {node: text, delim: '', n: 0}
+                doc.math.push(math)
+              }
+            }, '']
+          }
+        }
+      }
+
+      const script = document.createElement('script')
+      script.src = 'https://cdn.jsdelivr.net/npm/mathjax@4.1.0/tex-mml-chtml.min.js'
+      script.id = 'MathJax-script'
+      script.async = true
+      document.head.appendChild(script)
+    } else {
+      MathJax.startup.document.state(0)
+      MathJax.texReset()
+      MathJax.typesetPromise()
+    }
+  }
+
+  btf.addGlobalFn('encrypt', loadMathjax, 'mathjax')
+  window.pjax ? loadMathjax() : window.addEventListener('load', loadMathjax)
+})()</script></div><script src="/js/history-today.js" defer></script><script src="/js/article-milestones.js" defer></script><canvas class="fireworks" mobile="false"></canvas><script src="https://cdn.jsdelivr.net/npm/butterfly-extsrc@1.1.6/dist/fireworks.min.js"></script><script defer="defer" id="fluttering_ribbon" mobile="true" src="https://cdn.jsdelivr.net/npm/butterfly-extsrc@1.1.6/dist/canvas-fluttering-ribbon.min.js"></script><script async data-pjax src="//busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js"></script><div id="local-search"><div class="search-dialog"><nav class="search-nav"><span class="search-dialog-title">搜索</span><i class="fas fa-spinner fa-pulse" id="loading-status" hidden="hidden"></i><button class="search-close-button"><i class="fas fa-times"></i></button></nav><div class="text-center" id="loading-database"><i class="fas fa-spinner fa-pulse"></i><span>  数据加载中</span></div><div class="local-search-input"><input placeholder="Please search here..." type="text"/></div><hr/><div id="local-search-results"></div><div class="ais-Pagination" id="local-search-pagination" style="display:none;"><ul class="ais-Pagination-list"></ul></div><div id="local-search-stats"></div></div><div id="search-mask"></div><script src="/js/search/local-search.js?v=5.5.5-b1"></script></div></div></body></html>
