@@ -250,13 +250,13 @@
         loader: {
           load: ["[tex]/mhchem","[tex]/physics","[tex]/begingroup","[tex]/bboldx"],
           paths: {
-            'mathjax-newcm': '[mathjax]/../@mathjax/mathjax-newcm-font@4.1.0',
+            'mathjax-newcm': "[mathjax]/../@mathjax/mathjax-newcm-font@4.1.0",
 
             //- // Four font extension packages (optional)
             //- 'mathjax-bbm-extension': '[mathjax]/../@mathjax/mathjax-bbm-font-extension',
-            'mathjax-bboldx-extension': '[mathjax]/../@mathjax/mathjax-bboldx-font-extension@4.1.0',
+            'mathjax-bboldx-extension': "[mathjax]/../@mathjax/mathjax-bboldx-font-extension@4.1.0",
             //- 'mathjax-dsfont-extension': '[mathjax]/../@mathjax/mathjax-dsfont-font-extension',
-            'mathjax-mhchem-extension': '[mathjax]/../@mathjax/mathjax-mhchem-font-extension@4.1.0'
+            'mathjax-mhchem-extension': "[mathjax]/../@mathjax/mathjax-mhchem-font-extension@4.1.0"
           }
         },
         output: {
@@ -297,7 +297,7 @@
       }
 
       const script = document.createElement('script')
-      script.src = 'https://cdn.jsdelivr.net/npm/mathjax@4.1.0/tex-mml-chtml.min.js'
+      script.src = "/vendor/mathjax/4.1.0/mathjax/tex-mml-chtml.js"
       script.id = 'MathJax-script'
       script.async = true
       document.head.appendChild(script)
