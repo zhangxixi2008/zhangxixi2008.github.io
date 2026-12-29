@@ -1,0 +1,474 @@
+<!DOCTYPE html><html lang="zh-CN" data-theme="light"><head><meta charset="UTF-8"><meta http-equiv="X-UA-Compatible" content="IE=edge"><meta name="viewport" content="width=device-width, initial-scale=1.0,viewport-fit=cover"><title>[ICPC Daily Practice 31] 字符串匹配 | zhangxixi的博客</title><meta name="author" content="zhangxixi"><meta name="copyright" content="zhangxixi"><meta name="format-detection" content="telephone=no"><meta name="theme-color" content="#ffffff"><meta name="description" content="[ICPC Daily Practice 31] 字符串匹配  12.29 训练： 主题：字符串匹配入门 内容：  Border理论：Border链定理、Border树，Border和Period的转化 KMP与KMP自动机 Z函数，Z函数还原KMP AC自动机和常见建模 Fine-Wilf周期定理（酷） Manacher算法 字符串综合建模问题 Border链等差数列压缩（酷）   字符串匹配">
+<meta property="og:type" content="article">
+<meta property="og:title" content="[ICPC Daily Practice 31] 字符串匹配">
+<meta property="og:url" content="http://zhangxixi.top/post/2929106453">
+<meta property="og:site_name" content="zhangxixi的博客">
+<meta property="og:description" content="[ICPC Daily Practice 31] 字符串匹配  12.29 训练： 主题：字符串匹配入门 内容：  Border理论：Border链定理、Border树，Border和Period的转化 KMP与KMP自动机 Z函数，Z函数还原KMP AC自动机和常见建模 Fine-Wilf周期定理（酷） Manacher算法 字符串综合建模问题 Border链等差数列压缩（酷）   字符串匹配">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://raw.githubusercontent.com/zhangxixi2008/img/main/2027Q120261229121602257.png">
+<meta property="article:published_time" content="2026-12-29T04:17:00.000Z">
+<meta property="article:modified_time" content="2026-12-29T04:18:09.414Z">
+<meta property="article:author" content="zhangxixi">
+<meta property="article:tag" content="AC自动机">
+<meta property="article:tag" content="Border">
+<meta property="article:tag" content="KMP">
+<meta property="article:tag" content="Manacher">
+<meta property="article:tag" content="Z函数">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:image" content="https://raw.githubusercontent.com/zhangxixi2008/img/main/2027Q120261229121602257.png"><script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "[ICPC Daily Practice 31] 字符串匹配",
+  "url": "http://zhangxixi.top/post/2929106453",
+  "image": "https://raw.githubusercontent.com/zhangxixi2008/img/main/2027Q120261229121602257.png",
+  "datePublished": "2026-12-29T04:17:00.000Z",
+  "dateModified": "2026-12-29T04:18:09.414Z",
+  "author": [
+    {
+      "@type": "Person",
+      "name": "zhangxixi",
+      "url": "http://zhangxixi.top"
+    }
+  ]
+}</script><link rel="shortcut icon" href="/img/avatar.png"><link rel="canonical" href="http://zhangxixi.top/post/2929106453"><link rel="preconnect" href="//cdn.jsdelivr.net"/><link rel="preconnect" href="//www.clarity.ms"/><link rel="preconnect" href="//busuanzi.ibruce.info"/><link rel="stylesheet" href="/css/index.css?v=5.5.5-b1"><link rel="stylesheet" href="/vendor/fontawesome/7.1.0/css/all.min.css"><link rel="stylesheet" href="/vendor/snackbar/0.1.16/dist/snackbar.min.css" media="print" onload="this.media='all'"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fancyapps/ui@6.1.9/dist/fancybox/fancybox.min.css" media="print" onload="this.media='all'"><script>
+    (() => {
+      
+    const saveToLocal = {
+      set: (key, value, ttl) => {
+        if (!ttl) return
+        const expiry = Date.now() + ttl * 86400000
+        localStorage.setItem(key, JSON.stringify({ value, expiry }))
+      },
+      get: key => {
+        const itemStr = localStorage.getItem(key)
+        if (!itemStr) return undefined
+        const { value, expiry } = JSON.parse(itemStr)
+        if (Date.now() > expiry) {
+          localStorage.removeItem(key)
+          return undefined
+        }
+        return value
+      }
+    }
+
+    window.btf = {
+      saveToLocal,
+      getScript: (url, attr = {}) => new Promise((resolve, reject) => {
+        const script = document.createElement('script')
+        script.src = url
+        script.async = true
+        Object.entries(attr).forEach(([key, val]) => script.setAttribute(key, val))
+        script.onload = script.onreadystatechange = () => {
+          if (!script.readyState || /loaded|complete/.test(script.readyState)) resolve()
+        }
+        script.onerror = reject
+        document.head.appendChild(script)
+      }),
+      getCSS: (url, id) => new Promise((resolve, reject) => {
+        const link = document.createElement('link')
+        link.rel = 'stylesheet'
+        link.href = url
+        if (id) link.id = id
+        link.onload = link.onreadystatechange = () => {
+          if (!link.readyState || /loaded|complete/.test(link.readyState)) resolve()
+        }
+        link.onerror = reject
+        document.head.appendChild(link)
+      }),
+      addGlobalFn: (key, fn, name = false, parent = window) => {
+        if (!false && key.startsWith('pjax')) return
+        const globalFn = parent.globalFn || {}
+        globalFn[key] = globalFn[key] || {}
+        globalFn[key][name || Object.keys(globalFn[key]).length] = fn
+        parent.globalFn = globalFn
+      }
+    }
+  
+      
+      const activateDarkMode = () => {
+        document.documentElement.setAttribute('data-theme', 'dark')
+        if (document.querySelector('meta[name="theme-color"]') !== null) {
+          document.querySelector('meta[name="theme-color"]').setAttribute('content', '#0d0d0d')
+        }
+      }
+      const activateLightMode = () => {
+        document.documentElement.setAttribute('data-theme', 'light')
+        if (document.querySelector('meta[name="theme-color"]') !== null) {
+          document.querySelector('meta[name="theme-color"]').setAttribute('content', '#ffffff')
+        }
+      }
+
+      btf.activateDarkMode = activateDarkMode
+      btf.activateLightMode = activateLightMode
+
+      const theme = saveToLocal.get('theme')
+    
+          theme === 'dark' ? activateDarkMode() : theme === 'light' ? activateLightMode() : null
+        
+      
+      const asideStatus = saveToLocal.get('aside-status')
+      if (asideStatus !== undefined) {
+        document.documentElement.classList.toggle('hide-aside', asideStatus === 'hide')
+      }
+    
+      
+    const detectApple = () => {
+      if (/iPad|iPhone|iPod|Macintosh/.test(navigator.userAgent)) {
+        document.documentElement.classList.add('apple')
+      }
+    }
+    detectApple()
+  
+    })()
+  </script><script>(function(c,l,a,r,i,t,y){
+    c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+    t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+    y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+})(window, document, "clarity", "script", "xfiga2r6c8");
+</script><script>const GLOBAL_CONFIG = {
+  root: '/',
+  algolia: undefined,
+  localSearch: {"path":"/search.json","preload":false,"top_n_per_article":1,"unescape":false,"pagination":{"enable":false,"hitsPerPage":8},"languages":{"hits_empty":"未找到符合您查询的内容：${query}","hits_stats":"共找到 ${hits} 篇文章"}},
+  translate: {"defaultEncoding":2,"translateDelay":0,"msgToTraditionalChinese":"繁","msgToSimplifiedChinese":"简"},
+  highlight: {"plugin":"highlight.js","highlightCopy":true,"highlightLang":true,"highlightHeightLimit":350,"highlightFullpage":true,"highlightMacStyle":true},
+  copy: {
+    success: '复制成功',
+    error: '复制失败',
+    noSupport: '浏览器不支持'
+  },
+  relativeDate: {
+    homepage: false,
+    post: false
+  },
+  runtime: '天',
+  dateSuffix: {
+    just: '刚刚',
+    min: '分钟前',
+    hour: '小时前',
+    day: '天前',
+    month: '个月前'
+  },
+  copyright: undefined,
+  lightbox: 'fancybox',
+  Snackbar: {"chs_to_cht":"已切换为繁体中文","cht_to_chs":"已切换为简体中文","day_to_night":"已切换为深色模式","night_to_day":"已切换为浅色模式","bgLight":"#49b1f5","bgDark":"#1f1f1f","position":"bottom-left"},
+  infinitegrid: {
+    js: 'https://cdn.jsdelivr.net/npm/@egjs/infinitegrid@4.13.0/dist/infinitegrid.min.js',
+    buttonText: '加载更多'
+  },
+  isPhotoFigcaption: false,
+  islazyloadPlugin: false,
+  isAnchor: false,
+  percent: {
+    toc: true,
+    rightside: false,
+  },
+  autoDarkmode: false
+}</script><script id="config-diff">var GLOBAL_CONFIG_SITE = {
+  title: '[ICPC Daily Practice 31] 字符串匹配',
+  isHighlightShrink: false,
+  isToc: true,
+  pageType: 'post'
+}</script><link rel="stylesheet" href="/css/custom.css"><link rel="stylesheet" href="/css/history-today.css"><link rel="stylesheet" href="/css/article-milestones.css"><meta name="generator" content="Hexo 8.1.2"></head><body><div id="loading-box"><div class="loading-left-bg"></div><div class="loading-right-bg"></div><div class="spinner-box"><div class="configure-border-1"><div class="configure-core"></div></div><div class="configure-border-2"><div class="configure-core"></div></div><div class="loading-word">加载中...</div></div></div><script>(()=>{
+  const $loadingBox = document.getElementById('loading-box')
+  const $body = document.body
+  const preloader = {
+    endLoading: () => {
+      if ($loadingBox.classList.contains('loaded')) return
+      $body.style.overflow = ''
+      $loadingBox.classList.add('loaded')
+    },
+    initLoading: () => {
+      $body.style.overflow = 'hidden'
+      $loadingBox.classList.remove('loaded')
+    }
+  }
+
+  preloader.initLoading()
+
+  if (document.readyState === 'complete') {
+    preloader.endLoading()
+  } else {
+    window.addEventListener('load', preloader.endLoading)
+    document.addEventListener('DOMContentLoaded', preloader.endLoading)
+    // Add timeout protection: force end after 7 seconds
+    setTimeout(preloader.endLoading, 7000)
+  }
+
+  if (false) {
+    btf.addGlobalFn('pjaxSend', preloader.initLoading, 'preloader_init')
+    btf.addGlobalFn('pjaxComplete', preloader.endLoading, 'preloader_end')
+  }
+})()</script><div class="bg-animation" id="web_bg" style="background-image: url(https://i.loli.net/2019/09/09/5oDRkWVKctx2b6A.png);"></div><div id="sidebar"><div id="menu-mask"></div><div id="sidebar-menus"><div class="avatar-img text-center"><img src="/img/avatar.png" onerror="this.onerror=null;this.src='/img/friend_404.gif'" alt="avatar"/ loading='lazy'></div><div class="site-data text-center"><a href="/archives/"><div class="headline">文章</div><div class="length-num">961</div></a><a href="/tags/"><div class="headline">标签</div><div class="length-num">927</div></a><a href="/categories/"><div class="headline">分类</div><div class="length-num">77</div></a></div><div class="menus_items"><div class="menus_item"><a class="site-page" href="/"><i class="fa-fw fas fa-home"></i><span> Home</span></a></div><div class="menus_item"><a class="site-page" href="/categories/"><i class="fa-fw fa fa-th-large"></i><span> Categories</span></a></div><div class="menus_item"><a class="site-page" href="/tags/"><i class="fa-fw fa fa-tags"></i><span> Tags</span></a></div><div class="menus_item"><a class="site-page" href="/archives/"><i class="fa-fw fa fa-archive"></i><span> Archives</span></a></div><div class="menus_item"><a class="site-page" href="/about/"><i class="fa-fw fa fa-user"></i><span> About</span></a></div><div class="menus_item"><a class="site-page" href="/charts/"><i class="fa-fw fa fa-chart-bar"></i><span> Statistic</span></a></div><div class="menus_item"><span class="site-page group"><i class="fa-fw fas fa-compass"></i><span> Explore</span><i class="fas fa-chevron-down"></i></span><ul class="menus_item_child"><li><a class="site-page child" href="/history/"><i class="fa-fw fas fa-history"></i><span> 历史上的今天</span></a></li><li><a class="site-page child" href="/milestones/"><i class="fa-fw fas fa-flag-checkered"></i><span> 文章里程碑</span></a></li></ul></div></div></div></div><div class="post" id="body-wrap"><header class="post-bg" id="page-header" style="background-image: url(https://raw.githubusercontent.com/zhangxixi2008/img/main/2027Q120261229121602257.png);"><nav id="nav"><span id="blog-info"><a class="nav-site-title" href="/"><span class="site-name">zhangxixi的博客</span></a><a class="nav-page-title" href="/"><span class="site-name">[ICPC Daily Practice 31] 字符串匹配</span><span class="site-name"><i class="fa-solid fa-circle-arrow-left"></i><span>  返回首页</span></span></a></span><div id="menus"><div id="search-button"><span class="site-page social-icon search"><i class="fas fa-search fa-fw"></i><span> 搜索</span></span></div><div class="menus_items"><div class="menus_item"><a class="site-page" href="/"><i class="fa-fw fas fa-home"></i><span> Home</span></a></div><div class="menus_item"><a class="site-page" href="/categories/"><i class="fa-fw fa fa-th-large"></i><span> Categories</span></a></div><div class="menus_item"><a class="site-page" href="/tags/"><i class="fa-fw fa fa-tags"></i><span> Tags</span></a></div><div class="menus_item"><a class="site-page" href="/archives/"><i class="fa-fw fa fa-archive"></i><span> Archives</span></a></div><div class="menus_item"><a class="site-page" href="/about/"><i class="fa-fw fa fa-user"></i><span> About</span></a></div><div class="menus_item"><a class="site-page" href="/charts/"><i class="fa-fw fa fa-chart-bar"></i><span> Statistic</span></a></div><div class="menus_item"><span class="site-page group"><i class="fa-fw fas fa-compass"></i><span> Explore</span><i class="fas fa-chevron-down"></i></span><ul class="menus_item_child"><li><a class="site-page child" href="/history/"><i class="fa-fw fas fa-history"></i><span> 历史上的今天</span></a></li><li><a class="site-page child" href="/milestones/"><i class="fa-fw fas fa-flag-checkered"></i><span> 文章里程碑</span></a></li></ul></div></div><div id="toggle-menu"><span class="site-page"><i class="fas fa-bars fa-fw"></i></span></div></div></nav><div id="post-info"><h1 class="post-title">[ICPC Daily Practice 31] 字符串匹配</h1><div id="post-meta"><div class="meta-firstline"><span class="post-meta-date"><i class="fa-fw post-meta-icon far fa-calendar-alt"></i><span class="post-meta-label">发表于</span><time datetime="2026-12-29T04:17:00.000Z" title="发表于 2026-12-29 12:17:00">2026-12-29</time></span><span class="post-meta-categories"><span class="post-meta-separator">|</span><i class="fas fa-inbox fa-fw post-meta-icon"></i><a class="post-meta-categories" href="/categories/ACM/">ACM</a><i class="fas fa-angle-right post-meta-separator"></i><i class="fas fa-inbox fa-fw post-meta-icon"></i><a class="post-meta-categories" href="/categories/ACM/Daily-Practice/">Daily Practice</a><i class="fas fa-angle-right post-meta-separator"></i><i class="fas fa-inbox fa-fw post-meta-icon"></i><a class="post-meta-categories" href="/categories/ACM/Daily-Practice/%E7%AE%97%E6%B3%95/">算法</a></span></div><div class="meta-secondline"><span class="post-meta-separator">|</span><span class="post-meta-wordcount"><i class="far fa-file-word fa-fw post-meta-icon"></i><span class="post-meta-label">总字数:</span><span class="word-count">3k</span><span class="post-meta-separator">|</span><i class="far fa-clock fa-fw post-meta-icon"></i><span class="post-meta-label">阅读时长:</span><span>11分钟</span></span><span class="post-meta-separator">|</span><span class="post-meta-pv-cv" id="" data-flag-title=""><i class="far fa-eye fa-fw post-meta-icon"></i><span class="post-meta-label">浏览量:</span><span id="busuanzi_value_page_pv"><i class="fa-solid fa-spinner fa-spin"></i></span></span></div></div></div></header><main class="layout" id="content-inner"><div id="post"><article class="container post-content" id="article-container"><h1>[ICPC Daily Practice 31] 字符串匹配</h1>
+<blockquote>
+<p>12.29 训练：</p>
+<p>主题：字符串匹配入门</p>
+<p>内容：</p>
+<ol>
+<li>Border理论：Border链定理、Border树，Border和Period的转化</li>
+<li>KMP与KMP自动机</li>
+<li>Z函数，Z函数还原KMP</li>
+<li>AC自动机和常见建模</li>
+<li>Fine-Wilf周期定理（酷）</li>
+<li>Manacher算法</li>
+<li>字符串综合建模问题</li>
+<li>Border链等差数列压缩（酷）</li>
+</ol>
+</blockquote>
+<p><a target="_blank" rel="noopener" href="https://chatgpt.com/g/g-p-6b24c6fff1b481918aa0441bd8b4270a-icpc/c/6b3302f6-65e4-83ee-9ba9-36f76748f1bc">字符串匹配</a></p>
+<h2 id="Border-理论">Border 理论</h2>
+<h3 id="Border性质与Border树">Border性质与Border树</h3>
+<p>设字符串 <span class="mathjax-source">\(S\)</span> 的Border集合为 <span class="mathjax-source">\(B(S)\)</span>。字符串 <span class="mathjax-source">\(S\)</span> 的每个前缀 <span class="mathjax-source">\(S[1: i]\)</span> 的最长border是 <span class="mathjax-source">\(\pi_i\)</span></p>
+<p>我们不难证明以下性质：</p>
+<ol>
+<li>对于 <span class="mathjax-source">\(a&lt;b\)</span>，<span class="mathjax-source">\(a,b\in B(S)\)</span>，一定有 <span class="mathjax-source">\(a\in B(S[1 : b])\)</span></li>
+<li>对于 <span class="mathjax-source">\(a\in B(S[1:b]),b\in B(S)\)</span>，一定有 <span class="mathjax-source">\(a\in B(S)\)</span></li>
+</ol>
+<p>本质上就是说明 <strong><span class="mathjax-source">\(B(S)\)</span> 构成了一条链</strong>。</p>
+<p>证明是显然的，证一下 <span class="mathjax-source">\(a\)</span> 是 <span class="mathjax-source">\(b\)</span> 的prefix和suffix即可。</p>
+<p>然后我们可以得到一个推论，<span class="mathjax-source">\(S[1:i]\)</span> 的<strong>所有border</strong>为：</p>
+<p class="mathjax-source">\[\pi_i,\pi_{\pi_i},\pi_{\pi_{\pi_i}},\dots, 0
+\]</p>
+<p>我们可以把 <span class="mathjax-source">\(\pi_i\to i\)</span> 连边，我们就可以得到一棵<strong>border树</strong>。性质：</p>
+<ol>
+<li><span class="mathjax-source">\(i\)</span> 的所有祖先刚好构成了 <span class="mathjax-source">\(i\)</span> 的所有border</li>
+<li><strong>border树本质上就是单串的Fail树</strong>（但注意，在AC自动机上的fail树不是border，是最长suffix，不满足prefix性质）</li>
+</ol>
+<h3 id="Border和Period联系">Border和Period联系</h3>
+<blockquote>
+<p>此处的Period可以不整除，即 <code>aabb</code> 是 <code>aabbaa</code> 的border。</p>
+</blockquote>
+<p>我们试图证明：</p>
+<p class="mathjax-source">\[p\in B(S)\Leftrightarrow n-p\in P(S)
+\]</p>
+<p>即<strong>border和Period形成双射关系</strong>。</p>
+<p>证明也不难：</p>
+<ul>
+<li>充分性：你画个图，分析一下，把 <span class="mathjax-source">\(n-p\)</span> 和 <span class="mathjax-source">\(p\)</span> 比对一下就行。</li>
+<li>必要性：都形成Period了，你就分析一下前 <span class="mathjax-source">\(p\)</span> 个或后 <span class="mathjax-source">\(p\)</span> 个就行。</li>
+</ul>
+<p>我们有以下性质：</p>
+<ol>
+<li><strong>最长border + 最短Period = n</strong>。即 <span class="mathjax-source">\(p_{min}=n-\pi_m\)</span></li>
+<li>判断一个字符串是否存在<strong>完整重复周期</strong>，只需要判断 <span class="mathjax-source">\(p_{min}|n\)</span> 即可。</li>
+</ol>
+<p>性质2的证明充分性是显然的，必要性我们等后面学到Fine-Wilf定理再去证明。</p>
+<h2 id="KMP">KMP</h2>
+<figure class="highlight cpp"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment">// This code is generated by GPT</span></span><br><span class="line"><span class="keyword">for</span> (<span class="type">int</span> i = <span class="number">2</span>, j = <span class="number">0</span>; i &lt;= n; ++i) &#123;</span><br><span class="line">    <span class="keyword">while</span> (j &amp;&amp; s[i] != s[j + <span class="number">1</span>])</span><br><span class="line">        j = pi[j];</span><br><span class="line"></span><br><span class="line">    <span class="keyword">if</span> (s[i] == s[j + <span class="number">1</span>])</span><br><span class="line">        ++j;</span><br><span class="line"></span><br><span class="line">    pi[i] = j;</span><br><span class="line">&#125; </span><br></pre></td></tr></table></figure>
+<p>我们直接来看看一些KMP比较容易遗漏的性质：</p>
+<ol>
+<li>前缀函数的增长性质：<span class="mathjax-source">\(\pi_{i+1}\le \pi_i+1\)</span></li>
+<li>失配跳转的完备性：如果 <span class="mathjax-source">\(k\)</span> 是 <span class="mathjax-source">\(i\)</span> 的某个border，一定有 <span class="mathjax-source">\(k-1\)</span> 是 <span class="mathjax-source">\(i-1\)</span> 的border</li>
+</ol>
+<h3 id="KMP-自动机">KMP 自动机</h3>
+<p>我们考虑把KMP的建成一个自动机。定义 <span class="mathjax-source">\(\delta(i,c)\)</span> 为节点 <span class="mathjax-source">\(i\)</span> 后面接字符 <span class="mathjax-source">\(c\)</span></p>
+<p>不难得到：</p>
+<p class="mathjax-source">\[\delta(i,c)=\begin{cases}
+j+1 &amp; s_{j+1}=c\\
+0 &amp; j=0,s_1\ne c\\
+\delta(\pi_j,c)&amp;j=m \or s_{j+1}\ne c\\
+\end{cases}
+\]</p>
+<h3 id="Border树建模">Border树建模</h3>
+<blockquote>
+<p>给定一个长度为 <span class="mathjax-source">\(n\)</span> 的字符串 <span class="mathjax-source">\(S\)</span>，求出每一个前缀 <span class="mathjax-source">\(S[1..i]\)</span> 在整个 <span class="mathjax-source">\(S\)</span> 中的出现次数，允许重叠。</p>
+</blockquote>
+<p>考虑在 <span class="mathjax-source">\(S[1:i]\)</span> 出现的位置的结尾处为 <span class="mathjax-source">\(j\)</span>，则 <span class="mathjax-source">\(S[1:i]\)</span> 是 <span class="mathjax-source">\(S[1:j]\)</span> 的border。</p>
+<p>因此等价于求每个 <span class="mathjax-source">\(i\)</span> 在Border树上的子树大小。</p>
+<h2 id="Z函数（拓展KMP）">Z函数（拓展KMP）</h2>
+<p>KMP研究的是某个位置<strong>结束</strong>与前缀的匹配关系，拓展KMP研究的是某个位置<strong>开始</strong>与前缀的匹配关系。定义：</p>
+<p class="mathjax-source">\[z_i=\text{LCP}(S[1:n],S[z_i:n])
+\]</p>
+<p>约定 <span class="mathjax-source">\(z_1=1\)</span></p>
+<p>核心思路，<strong>维护一个 Z-box <span class="mathjax-source">\([l,r]\)</span>，满足 <span class="mathjax-source">\(r\)</span> 尽可能大</strong>。</p>
+<p>我们来理解一下这个 <span class="mathjax-source">\([l,r]\)</span> 它到底蕴含了多少信息。</p>
+<p><img src="https://raw.githubusercontent.com/zhangxixi2008/img/main/2027Q120261229121602257.png" alt="image-20261229112954760" loading='lazy'></p>
+<p>考虑 <span class="mathjax-source">\(k=i-l+1,L=r-i+1\)</span>，思考一下以下三种情况是否存在拓展的可能：</p>
+<ol>
+<li><span class="mathjax-source">\(z_k&lt;L\)</span></li>
+<li><span class="mathjax-source">\(z_k=L\)</span></li>
+<li><span class="mathjax-source">\(z_k&gt;L\)</span></li>
+</ol>
+<p><strong>只有第2种</strong>才存在拓展的可能。因为Z-box它蕴含的是两个信息：<strong>匹配信息和失配信息</strong>。</p>
+<p>上面是给我们提供了理解Z-box的一个视角。但是我们在代码实现是并不需要这么复杂的讨论，直接暴力尝试就行了：</p>
+<figure class="highlight cpp"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment">// GPT</span></span><br><span class="line">z[<span class="number">1</span>] = n;</span><br><span class="line"><span class="keyword">for</span> (<span class="type">int</span> i = <span class="number">2</span>, l = <span class="number">0</span>, r = <span class="number">0</span>; i &lt;= n; ++i) &#123;</span><br><span class="line">    <span class="keyword">if</span> (i &lt;= r)</span><br><span class="line">        z[i] = <span class="built_in">min</span>(z[i - l + <span class="number">1</span>], r - i + <span class="number">1</span>);</span><br><span class="line"></span><br><span class="line">    <span class="keyword">while</span> (i + z[i] &lt;= n &amp;&amp; s[z[i] + <span class="number">1</span>] == s[i + z[i]])</span><br><span class="line">        ++z[i];</span><br><span class="line"></span><br><span class="line">    <span class="keyword">if</span> (i + z[i] - <span class="number">1</span> &gt; r) &#123;</span><br><span class="line">        l = i;</span><br><span class="line">        r = i + z[i] - <span class="number">1</span>;</span><br><span class="line">    &#125;</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
+<h3 id="Z函数还原KMP">Z函数还原KMP</h3>
+<blockquote>
+<p>给定 <span class="mathjax-source">\(z\)</span>，不给原字符串，求 <span class="mathjax-source">\(\pi\)</span></p>
+</blockquote>
+<p>似乎比较简单。我们考虑如果 <span class="mathjax-source">\(i\in[l,l+z_l-1]\)</span>，这个区间的贡献就是 <span class="mathjax-source">\(i-l+1\)</span>，所以我们希望能找到所有覆盖 <span class="mathjax-source">\(i\)</span> 区间中最小的左端点 <span class="mathjax-source">\(l\)</span>。</p>
+<p>因此直接从左到右two-pointer即可。</p>
+<h2 id="AC自动机">AC自动机</h2>
+<p>这些东西大家肯定都是会的，因此我们只是进行进一步的理解而已。</p>
+<p>让我们区分一下AC自动机和KMP自动机的Fail指针：</p>
+<ol>
+<li>KMP自动机（border树）的Fail指针指向的是<strong>最长Border</strong></li>
+<li>AC自动机（Fail树）指向的是<strong>最长Suffix</strong></li>
+</ol>
+<p>类比KMP自动机，AC自动机的完整转移也是简单的：</p>
+<p class="mathjax-source">\[\delta(u,c)=\begin{cases}
+son(u,c)&amp; 对应儿子存在\\
+\delta(fail(u),c)&amp; 对应儿子不存在且\, u\ne0\\
+0&amp; \text{otherwise}
+\end{cases}
+\]</p>
+<p>代码不难：</p>
+<figure class="highlight cpp"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment">// GPT</span></span><br><span class="line">queue&lt;<span class="type">int</span>&gt; q;</span><br><span class="line"><span class="keyword">for</span> (<span class="type">int</span> c = <span class="number">0</span>; c &lt; SIG; ++c)</span><br><span class="line">    <span class="keyword">if</span> (ch[<span class="number">0</span>][c])</span><br><span class="line">        q.<span class="built_in">push</span>(ch[<span class="number">0</span>][c]);</span><br><span class="line"></span><br><span class="line"><span class="keyword">while</span> (!q.<span class="built_in">empty</span>()) &#123;</span><br><span class="line">    <span class="type">int</span> u = q.<span class="built_in">front</span>();</span><br><span class="line">    q.<span class="built_in">pop</span>();</span><br><span class="line"></span><br><span class="line">    <span class="keyword">for</span> (<span class="type">int</span> c = <span class="number">0</span>; c &lt; SIG; ++c) &#123;</span><br><span class="line">        <span class="type">int</span> v = ch[u][c];</span><br><span class="line">        <span class="keyword">if</span> (v) &#123;</span><br><span class="line">            fail[v] = ch[fail[u]][c];</span><br><span class="line">            q.<span class="built_in">push</span>(v);</span><br><span class="line">        &#125; <span class="keyword">else</span> &#123;</span><br><span class="line">            ch[u][c] = ch[fail[u]][c];</span><br><span class="line">        &#125;</span><br><span class="line">    &#125;</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
+<h3 id="AC自动机的常见建模">AC自动机的常见建模</h3>
+<ol>
+<li>
+<p>每个模式串在文本串出现次数</p>
+<p>先让T在AC自动机跑，每到一个点打一下标记。然后再跑一遍dfs，对m个模式串，看看其fail子树内有多少个标记即可</p>
+</li>
+<li>
+<p>动态模式串启用：每次会启用或禁用一个模式串，或者读入新字符问有多少个已启用的串以当前位置为结尾</p>
+<p>本质上就是看每次新到达这个点在fail树上到根的路径上有多少个点亮着，树剖一下就行了</p>
+<p>然后事实上，我小丑了。每启用一个节点，等价于子树内所有节点答案+1，所以<strong>用dfs序维护区间加</strong>即可。</p>
+</li>
+<li>
+<p>自动机DP：给定若干禁用模式串，求长度为 <span class="mathjax-source">\(K\)</span> 不包含禁用串的字符串数量</p>
+<p>首先这些禁用模式它的整个fail树的子树都不能去，把所有这些点弄死。然后就可以求出Trie上每个节点有多少个可以转移的出边和通向哪里了。然后从 <span class="mathjax-source">\(0\sim K\)</span> 对整个Trie树dp，每次只会从上一次dp的地方转移，所以转移没问题。K如果很大，但是Trie树很小的话，可以考虑矩阵快速幂</p>
+</li>
+</ol>
+<p>上面三种建模本质上对应的是AC自动机三种应用方式：<strong>离线树上统计、动态树上统计、自动机计数DP</strong>。</p>
+<p>这些东西对大家来说太简单了，所以以后我们会放一些更有挑战一点的建模题。</p>
+<h2 id="Fine-Wilf-周期定理">Fine-Wilf 周期定理</h2>
+<p>Find-Wilf周期定理描述的是：</p>
+<p>如果长为 <span class="mathjax-source">\(n\)</span> 的字符串 <span class="mathjax-source">\(S\)</span> 满足：</p>
+<ol>
+<li><span class="mathjax-source">\(p,q\)</span> 是 <span class="mathjax-source">\(S\)</span> 的Period</li>
+<li><span class="mathjax-source">\(n\ge p + q- \gcd(p,q)\)</span></li>
+</ol>
+<p>那么 <strong><span class="mathjax-source">\(\gcd(p,q)\)</span> 也是 <span class="mathjax-source">\(S\)</span> 的Period</strong>。</p>
+<hr>
+<p>我们考虑证明。不妨令 <span class="mathjax-source">\(q&gt;p,d=\gcd(p,q)\)</span></p>
+<p>引理1：<span class="mathjax-source">\(\gcd(p,q)=\gcd(p,q-p)\)</span></p>
+<p>证明：想必大家都学过辗转相除法吧？</p>
+<p>引理2：<strong>长为 <span class="mathjax-source">\(n-p\)</span> 的字符串 <span class="mathjax-source">\(T=S[1:n-p]\)</span> 同时具有周期 <span class="mathjax-source">\(p,q-p\)</span></strong></p>
+<p>证明：首先 <span class="mathjax-source">\(T\)</span> 是 <span class="mathjax-source">\(S\)</span> 的border，然后 <span class="mathjax-source">\(p\)</span> 是 <span class="mathjax-source">\(T\)</span> 的Period这一点是显然的。接下来由Period和Border性质不难证明 <span class="mathjax-source">\(s_i=s_{i+q}=s_{i+q-p}\)</span>，所以 <span class="mathjax-source">\(q-p\)</span> 也是Period</p>
+<p>接下里我们类比辗转相除法的思路，由于 <span class="mathjax-source">\(n\ge p+q-\gcd(p,q)\)</span>，不难得到：<span class="mathjax-source">\(n-p\ge (q-p)+p-\gcd(q-p,p)\)</span></p>
+<p>因此，我们把一个 <span class="mathjax-source">\((n,p,q)\)</span> 的问题可以缩减到一个 <span class="mathjax-source">\((n-p,p-q,q)\)</span> 的问题。</p>
+<p>类比<strong>欧几里得算法</strong>，我们最终得到了 <strong><span class="mathjax-source">\(d\)</span> 是 <span class="mathjax-source">\(T\)</span> 的一个Period</strong>。</p>
+<p>但还有一环，我们还没证明 <span class="mathjax-source">\(d\)</span> 也是 <span class="mathjax-source">\(S\)</span> 的Period。我们不难发现：</p>
+<ol>
+<li>
+<p><span class="mathjax-source">\(d|p\)</span></p>
+</li>
+<li>
+<p><span class="mathjax-source">\(n-p\ge p\)</span></p>
+<p>这个的证明考虑 <span class="mathjax-source">\(p\ge d,q\ge p+d\)</span>，所以 <span class="mathjax-source">\(n-p\ge q-d\ge p\)</span></p>
+</li>
+</ol>
+<p>因此 <span class="mathjax-source">\(d\)</span> 是 <span class="mathjax-source">\(p\)</span> 的一个Period。而 <span class="mathjax-source">\(T\)</span> 又是 <span class="mathjax-source">\(S\)</span> 的Border，所以可以拼上，所以 <span class="mathjax-source">\(d\)</span> 是 <span class="mathjax-source">\(S\)</span> 的Period。</p>
+<p>综上，我们成功证明了Fine-Wilf 周期定理。</p>
+<hr>
+<p>推论：</p>
+<p>设 <span class="mathjax-source">\(p\)</span> 是字符串的最小周期，<span class="mathjax-source">\(q\)</span> 是任意一个不超过 <span class="mathjax-source">\(n/2\)</span> 的周期。根据 Fine-Wilf定理，显然有 <span class="mathjax-source">\(\gcd(p,q)\)</span> 也是周期。而根据 <span class="mathjax-source">\(p\)</span> 的最小性，则 <span class="mathjax-source">\(\gcd(p,q)=p\)</span>，于是 <span class="mathjax-source">\(p|q\)</span></p>
+<p>因此：<strong>所有不超过字符串长度一半的周期，都是最小周期的整数倍</strong>。</p>
+<p>此时最前面的性质我们也证明了。<strong>判断一个字符串是否存在完整周期，只需要判断其最小周期即可</strong>。</p>
+<h2 id="Manacher">Manacher</h2>
+<p>这个东西我们直接类比Z函数就行：</p>
+<p><img src="https://raw.githubusercontent.com/zhangxixi2008/img/main/2027Q120261229121602258.png" alt="image-20261229115600318" loading='lazy'></p>
+<p>同样，<span class="mathjax-source">\(d_i\)</span> 代表以 <span class="mathjax-source">\(i\)</span> 为中心的最长回文半径。</p>
+<p>令 <span class="mathjax-source">\(j=l+r-i,L=r-i\)</span>，显然只有 <span class="mathjax-source">\(d_j=L\)</span> 需要暴力拓展，然后同样满足右端点单调递增。</p>
+<p>所以Manacher和Z函数本质是一样的：利用已知区间的结构关系复合信息，将成功的暴力比较限制在尚未探索的边界之外。</p>
+<p>一个实现技巧：<code>#a#b#b#a#</code> 就可以把<strong>奇偶回文统一</strong>处理了。</p>
+<h2 id="字符串综合建模">字符串综合建模</h2>
+<ol>
+<li>
+<p>最长不重叠Border：求每个前缀的最长互不重叠Border</p>
+<p>思路1：直接建好border树，然后在border树上倍增。复杂度 <span class="mathjax-source">\(O(n\log n)\)</span></p>
+<p>思路2：我们可以先跑一遍KMP，然后我们<strong>直接继承上一个 <span class="mathjax-source">\(i-1\)</span> 位置的答案</strong>，然后尝试暴力拓展即可。</p>
+<p>这里需要注意我们第一次的KMP必须跑，因为<strong>我们的失配跳转是可以跳到重叠的Border的</strong>。</p>
+<p>思路3：我们下一个知识点讲</p>
+</li>
+<li>
+<p>区间内前缀出现次数</p>
+<p>本质上是查询区间 <span class="mathjax-source">\(i\in[l,r]\)</span> 有多少个 <span class="mathjax-source">\(z_i&gt;=k\)</span>，离线下来把 <span class="mathjax-source">\(z_i\)</span> 和 <span class="mathjax-source">\(k\)</span> 一起排序拿个树状数组维护一下即可</p>
+</li>
+<li>
+<p>相邻回文串计数</p>
+<p>先跑一遍manacher，用类似差分的思想就可以得到每个位置是多少个回文串的开头和结尾。然后枚举分界点两边合并一下即可。</p>
+</li>
+</ol>
+<p>这些题都不难。</p>
+<h2 id="Border链等差数列压缩">Border链等差数列压缩</h2>
+<p>我发现以前我竟然学过：<a href="https://zhangxixi.top/post/5d8ea79.html">Broder 和 Period 的性质 | zhangxixi的博客</a></p>
+<p>一个字符串可能有 <span class="mathjax-source">\(O(n)\)</span> 个Border，但我们可以把它压缩成 <strong><span class="mathjax-source">\(O(\log n)\)</span> 个等差数列</strong>。</p>
+<p>首先由我们Fine-Wilf 周期定理的推论得到：所有不超过字符串长度一半的周期，都是最小周期的整数倍。</p>
+<p>因此 <span class="mathjax-source">\(p,2p,3p,\dots,\lfloor\dfrac n{2p}\rfloor p\)</span> 都是Period。</p>
+<p>因此 <span class="mathjax-source">\(n-p,n-2p,n-3p,\dots,n-\lfloor\dfrac n{2p}\rfloor p\)</span> 都是Border，<strong>它们构成了公差为 <span class="mathjax-source">\(-p\)</span> 的等差数列，而且长度均大于等于 <span class="mathjax-source">\(n/2\)</span></strong></p>
+<p>考虑接下来剩余的最长Border长度为 <span class="mathjax-source">\(b\)</span>，由Border链定理，剩下的Border全部属于 <span class="mathjax-source">\(S[1:b]\)</span> 的border，因此我们递归处理即可。</p>
+<hr>
+<p>接下来我们再考虑一个问题，假设我们已经处理出 <span class="mathjax-source">\(\pi\)</span>，是否有办法在 <span class="mathjax-source">\(O(\log n)\)</span> 的时间内求出任意前缀 <span class="mathjax-source">\(x\)</span> 的所有Border等差数列压缩？</p>
+<p>我们发现我们的核心问题是：<strong>已知当前等差数列的结尾，怎么求开头？</strong></p>
+<p>Border推不动，这个时候让我们再<strong>回到Period</strong>上面。而Period的那个等差数列我们是知道的。令 <span class="mathjax-source">\(p=x-\pi_x\)</span>，那显然等差数列最后一项就是：<span class="mathjax-source">\(b=x-\lfloor\dfrac x{2p}\rfloor p\)</span></p>
+<p>所以直接跳转 <span class="mathjax-source">\(x\gets \pi_b\)</span> 即可。</p>
+<p>所以我们回到字符串综合建模的第一题，我们根本不需要跑第2次了。最长不相交Border就是上面的那个 <span class="mathjax-source">\(b\)</span>。</p>
+<div id="post-outdate-notice" data="{&quot;limitDay&quot;:365,&quot;messagePrev&quot;:&quot;距离上次更新已过去&quot;,&quot;messageNext&quot;:&quot;天，文章内容可能已过时。&quot;,&quot;postUpdate&quot;:&quot;2026-12-29 12:18:09&quot;}" hidden></div></article><div class="post-copyright"><div class="post-copyright__author"><span class="post-copyright-meta"><i class="fas fa-circle-user fa-fw"></i>文章作者: </span><span class="post-copyright-info"><a href="http://zhangxixi.top">zhangxixi</a></span></div><div class="post-copyright__type"><span class="post-copyright-meta"><i class="fas fa-square-arrow-up-right fa-fw"></i>文章链接: </span><span class="post-copyright-info"><a href="http://zhangxixi.top/post/2929106453">http://zhangxixi.top/post/2929106453</a></span></div><div class="post-copyright__notice"><span class="post-copyright-meta"><i class="fas fa-circle-exclamation fa-fw"></i>版权声明: </span><span class="post-copyright-info">本博客所有文章除特别声明外，均采用 <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank">CC BY-NC-SA 4.0</a> 许可协议。转载请注明来源 <a href="http://zhangxixi.top" target="_blank">zhangxixi的博客</a>！</span></div></div><div class="tag_share"><div class="post-meta__tag-list"><a class="post-meta__tags" href="/tags/AC%E8%87%AA%E5%8A%A8%E6%9C%BA/">AC自动机</a><a class="post-meta__tags" href="/tags/KMP/">KMP</a><a class="post-meta__tags" href="/tags/Z%E5%87%BD%E6%95%B0/">Z函数</a><a class="post-meta__tags" href="/tags/Manacher/">Manacher</a><a class="post-meta__tags" href="/tags/Border/">Border</a></div><div class="post-share"><div class="social-share" data-image="https://raw.githubusercontent.com/zhangxixi2008/img/main/2027Q120261229121602257.png" data-sites="facebook,x,wechat,weibo,qq"></div><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/butterfly-extsrc@1.1.6/sharejs/dist/css/share.min.css" media="print" onload="this.media='all'"><script src="https://cdn.jsdelivr.net/npm/butterfly-extsrc@1.1.6/sharejs/dist/js/social-share.min.js" defer></script></div></div><nav class="pagination-post" id="pagination"><a class="pagination-related" href="/post/893535202" title="Synchronous Circuits"><img class="cover" src="https://raw.githubusercontent.com/zhangxixi2008/img/main/2027Q120261229205919205.png" onerror="onerror=null;src='/img/404.png'" alt="cover of previous post" loading='lazy'><div class="info"><div class="info-1"><div class="info-item-1">上一篇</div><div class="info-item-2">Synchronous Circuits</div></div><div class="info-2"><div class="info-item-1">Synchronous Circuits  Synchronous circuit: Synchronization is achieved using a global periodic clock signal. Asynchronous circuit: through local communication signals between modules.  Synchronous circuits are widely used in industry. D flip-flop  This is a master-slave flip-flops. It can prevent...</div></div></div></a><a class="pagination-related" href="/post/2011509918" title="[ICPC Daily Practice 30] 对称性计数入门"><img class="cover" src="https://raw.githubusercontent.com/zhangxixi2008/img/main/2027Q120261228220415056.png" onerror="onerror=null;src='/img/404.png'" alt="cover of next post" loading='lazy'><div class="info text-right"><div class="info-1"><div class="info-item-1">下一篇</div><div class="info-item-2">[ICPC Daily Practice 30] 对称性计数入门</div></div><div class="info-2"><div class="info-item-1">[ICPC Daily Practice 30] 对称性计数入门  12.28 训练： 主题：对称计数入门 内容：  置换轮换类型的计数（易） 轨道 - 稳定子定理（难） Burnside定理（难） 项链计数问题（中） 诱导置换（难） 本质不同的无标号图结构计数（难难难）   对称性计数 首先明确一下，我们今天试图解决的问题本质是：等价类计数。而很多等价类具有对称性，所以我们想要把它消掉。 置换轮换类型计数 考虑 \(n\) 个数，划分集合，大小为 \(i\) 的集合有 \(m_i\) 个，其中 \(\sum im_i=n\)。 核心要处理的一点就是重复计数！而只有相同大小的集合才会重复...</div></div></div></a></nav><div class="relatedPosts"><div class="headline"><i class="fas fa-thumbs-up fa-fw"></i><span>相关推荐</span></div><div class="relatedPosts-list"><a class="pagination-related" href="/post/4c32c480" title="【Loj #10047. 「一本通 2.2 练习 3」似乎在梦中见过的样子】题解"><img class="cover" src="/page_img/p10.png" alt="cover" loading='lazy'><div class="info text-center"><div class="info-1"><div class="info-item-1"><i class="far fa-calendar-alt fa-fw"></i> 2022-01-17</div><div class="info-item-2">【Loj #10047. 「一本通 2.2 练习 3」似乎在梦中见过的样子】题解</div></div><div class="info-2"><div class="info-item-1"> 本文搬运自本人初中博客园博客，若图片加载不出来，可到原文查看：https://www.cnblogs.com/zhangtingxi/p/15812840.html  题目 原题来自：2014 年湖北省队互测 Week2 「Madoka，不要相信 QB！」伴随着 Homura 的失望地喊叫，Madoka 与 QB 签订了契约。 这是 Modoka 的一个噩梦，也同时是上个轮回中所发生的事。为了使这一次 Madoka 不再与 QB 签订契约，Homura 决定在刚到学校的第一天就解决 QB。然而，QB 也是有许多替身的（但在第八话中的剧情显示它也有可能是无限重生的），不过，意志坚定的 H...</div></div></div></a><a class="pagination-related" href="/post/b965d24a" title="算法复键——AC自动机"><img class="cover" src="/page_img/p17.png" alt="cover" loading='lazy'><div class="info text-center"><div class="info-1"><div class="info-item-1"><i class="far fa-calendar-alt fa-fw"></i> 2026-06-17</div><div class="info-item-2">算法复键——AC自动机</div></div><div class="info-2"><div class="info-item-1">算法复键——AC自动机  本文搬运自本人高中时期CSDN博客，若图片加载不出来，可到原文查看：https://blog.csdn.net/zhangtingxiqwq/article/details/162074359  什么是AC自动机： 在Trie上跑kmp 核心思想：构建fail树。fail[u]指向一个节点，表示这个节点具有和u所在节点所代表串的最长公共后缀。 核心代码： 12345678910111213141516171819void bfs() &#123;	int i, j; 	q.push(1); fail[1] = 0; fail[0] = 1; // 根节点失配指向...</div></div></div></a><a class="pagination-related" href="/post/b099fdbd" title="离线建AC自动机维护子串+线段树维护AC自动机：HDU4117"><img class="cover" src="/page_img/p7.png" alt="cover" loading='lazy'><div class="info text-center"><div class="info-1"><div class="info-item-1"><i class="far fa-calendar-alt fa-fw"></i> 2023-09-11</div><div class="info-item-2">离线建AC自动机维护子串+线段树维护AC自动机：HDU4117</div></div><div class="info-2"><div class="info-item-1">离线建AC自动机维护子串+线段树维护AC自动机：HDU4117  本文搬运自本人高中时期CSDN博客，若图片加载不出来，可到原文查看：https://blog.csdn.net/zhangtingxiqwq/article/details/132804430  https://acm.hdu.edu.cn/showproblem.php?pid=4117 离线处理 AC自动机每次插入都要重构，但其实可以先离线建好，再进行操作 AC自动机理解——维护子串 每个子串都可以表示成一个前缀的一个后缀。 任意一个前缀是Trie树上的一个点，然后其对应后缀就是fail树上的祖先 fail树本质是一个...</div></div></div></a><a class="pagination-related" href="/post/cdd6b50f" title="Kruskal重构树+AC自动机+树状数组：Gym - 104542F"><img class="cover" src="/page_img/p2.png" alt="cover" loading='lazy'><div class="info text-center"><div class="info-1"><div class="info-item-1"><i class="far fa-calendar-alt fa-fw"></i> 2023-09-11</div><div class="info-item-2">Kruskal重构树+AC自动机+树状数组：Gym - 104542F</div></div><div class="info-2"><div class="info-item-1">Kruskal重构树+AC自动机+树状数组：Gym - 104542F  本文搬运自本人高中时期CSDN博客，若图片加载不出来，可到原文查看：https://blog.csdn.net/zhangtingxiqwq/article/details/132818179  https://vjudge.net/contest/579844#problem/F   看到连边和没有强制在线，考虑Kruskal重构树   看到判断子串，考虑AC自动机+线段树   然后要非常大胆地把两个结合起来。 然后就是大码量了。 具体总结一下流程：   先建出Kruskal重构树   对Kruskal重构树处理...</div></div></div></a><a class="pagination-related" href="/post/505109683" title="[ICPC Daily Practice 7] 杭电2026-7 题目选做（3题）"><img class="cover" src="https://raw.githubusercontent.com/zhangxixi2008/img/main/2026Q420261126081409382.png" alt="cover" loading='lazy'><div class="info text-center"><div class="info-1"><div class="info-item-1"><i class="far fa-calendar-alt fa-fw"></i> 2026-11-27</div><div class="info-item-2">[ICPC Daily Practice 7] 杭电2026-7 题目选做（3题）</div></div><div class="info-2"><div class="info-item-1">[ICPC Daily Practice 7] 杭电2026-7 题目选做 A：dp + 计数 + AC自动机 + ds  给定按时间排列的 \(n\) 个互不相同、长度单调不降的小写字符串，所有测试数据的 \(n\) 之和不超过 \(10^5\)，字符串总长度不超过 \(6\times 10^5\)。对于每个 \(k=0,1,\ldots,n-1\)，求删除恰好 \(k\) 个字符串的方案数，使剩余字符串保持原顺序，且每个字符串都是后一个字符串的连续子串。  一个很明显的dp是 \(f_{i,j}\) 为某个串已经成功接了 \(j\) 个串的方案数，然后第二维显然是根号的。 然后对于多...</div></div></div></a><a class="pagination-related" href="/post/534a38e6" title="牛客小白月赛28VP总结"><img class="cover" src="/page_img/p11.png" alt="cover" loading='lazy'><div class="info text-center"><div class="info-1"><div class="info-item-1"><i class="far fa-calendar-alt fa-fw"></i> 2022-06-11</div><div class="info-item-2">牛客小白月赛28VP总结</div></div><div class="info-2"><div class="info-item-1"> 本文搬运自本人初中博客园博客，若图片加载不出来，可到原文查看：https://www.cnblogs.com/zhangtingxi/p/16366208.html  牛客小白月赛28VP总结 比赛地址 A 数学题，快速幂+逆元即可 B 结论题，判断 \(x\) 与 \(y\) 模3余数 C 经典字符串括号题，用栈维护 D 抓住位运算的性质，判断 \(x-2y\) &amp; \(y\) 的结果。 E 没做，但感觉应该就是个大线段树 F 也没做，应该就是先求所有一次函数的交点，然后维护最小和次小值 G KMP模板 H 最短路模板 I 把每个格子拆除1e4+7个，然后递推 J 并查集维护...</div></div></div></a></div></div></div><div class="aside-content" id="aside-content"><div class="sticky_layout"><div class="card-widget" id="card-toc"><div class="item-headline"><i class="fas fa-stream"></i><span>目录</span><span class="toc-percentage"></span></div><div class="toc-content"><ol class="toc"><li class="toc-item toc-level-1"><a class="toc-link"><span class="toc-number">1.</span> <span class="toc-text">[ICPC Daily Practice 31] 字符串匹配</span></a><ol class="toc-child"><li class="toc-item toc-level-2"><a class="toc-link" href="#Border-%E7%90%86%E8%AE%BA"><span class="toc-number">1.1.</span> <span class="toc-text">Border 理论</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#Border%E6%80%A7%E8%B4%A8%E4%B8%8EBorder%E6%A0%91"><span class="toc-number">1.1.1.</span> <span class="toc-text">Border性质与Border树</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#Border%E5%92%8CPeriod%E8%81%94%E7%B3%BB"><span class="toc-number">1.1.2.</span> <span class="toc-text">Border和Period联系</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#KMP"><span class="toc-number">1.2.</span> <span class="toc-text">KMP</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#KMP-%E8%87%AA%E5%8A%A8%E6%9C%BA"><span class="toc-number">1.2.1.</span> <span class="toc-text">KMP 自动机</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#Border%E6%A0%91%E5%BB%BA%E6%A8%A1"><span class="toc-number">1.2.2.</span> <span class="toc-text">Border树建模</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#Z%E5%87%BD%E6%95%B0%EF%BC%88%E6%8B%93%E5%B1%95KMP%EF%BC%89"><span class="toc-number">1.3.</span> <span class="toc-text">Z函数（拓展KMP）</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#Z%E5%87%BD%E6%95%B0%E8%BF%98%E5%8E%9FKMP"><span class="toc-number">1.3.1.</span> <span class="toc-text">Z函数还原KMP</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#AC%E8%87%AA%E5%8A%A8%E6%9C%BA"><span class="toc-number">1.4.</span> <span class="toc-text">AC自动机</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#AC%E8%87%AA%E5%8A%A8%E6%9C%BA%E7%9A%84%E5%B8%B8%E8%A7%81%E5%BB%BA%E6%A8%A1"><span class="toc-number">1.4.1.</span> <span class="toc-text">AC自动机的常见建模</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#Fine-Wilf-%E5%91%A8%E6%9C%9F%E5%AE%9A%E7%90%86"><span class="toc-number">1.5.</span> <span class="toc-text">Fine-Wilf 周期定理</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#Manacher"><span class="toc-number">1.6.</span> <span class="toc-text">Manacher</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%AD%97%E7%AC%A6%E4%B8%B2%E7%BB%BC%E5%90%88%E5%BB%BA%E6%A8%A1"><span class="toc-number">1.7.</span> <span class="toc-text">字符串综合建模</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#Border%E9%93%BE%E7%AD%89%E5%B7%AE%E6%95%B0%E5%88%97%E5%8E%8B%E7%BC%A9"><span class="toc-number">1.8.</span> <span class="toc-text">Border链等差数列压缩</span></a></li></ol></li></ol></div></div></div></div></main><footer id="footer" style="background-image: url(/img/footimg.png);"><div class="footer-other"><div class="footer-copyright"><span class="copyright">&copy;&nbsp;2025 - 2026 By zhangxixi</span><span class="framework-info"><span>框架 </span><a target="_blank" rel="noopener" href="https://hexo.io">Hexo 8.1.2</a><span class="footer-separator">|</span><span>主题 </span><a target="_blank" rel="noopener" href="https://github.com/jerryc127/hexo-theme-butterfly">Butterfly 5.5.5-b1</a></span></div><div class="footer_custom_text">你的未来定闪闪发光、光芒万丈！</div></div></footer></div><div id="rightside"><div id="rightside-config-hide"><button id="readmode" type="button" title="阅读模式"><i class="fas fa-book-open"></i></button><button id="translateLink" type="button" title="简繁转换">繁</button><button id="darkmode" type="button" title="日间和夜间模式切换"><i class="fas fa-adjust"></i></button><button id="hide-aside-btn" type="button" title="单栏和双栏切换"><i class="fas fa-arrows-alt-h"></i></button></div><div id="rightside-config-show"><button id="rightside-config" type="button" title="设置"><i class="fas fa-cog fa-spin"></i></button><button class="close" id="mobile-toc-button" type="button" title="目录"><i class="fas fa-list-ul"></i></button><button id="go-up" type="button" title="回到顶部"><span class="scroll-percent"></span><i class="fas fa-arrow-up"></i></button></div></div><div><script src="/js/utils.js?v=5.5.5-b1"></script><script src="/js/main.js?v=5.5.5-b1"></script><script src="/js/tw_cn.js?v=5.5.5-b1"></script><script src="https://cdn.jsdelivr.net/npm/@fancyapps/ui@6.1.9/dist/fancybox/fancybox.umd.min.js"></script><script src="/vendor/snackbar/0.1.16/dist/snackbar.min.js"></script><div class="js-pjax"><script>(() => {
+  const loadMathjax = () => {
+    if (!window.MathJax) {
+      window.MathJax = {
+        loader: {
+          load: ["[tex]/mhchem","[tex]/physics","[tex]/begingroup","[tex]/bboldx"],
+          paths: {
+            'mathjax-newcm': "[mathjax]/../@mathjax/mathjax-newcm-font@4.1.0",
+
+            //- // Four font extension packages (optional)
+            //- 'mathjax-bbm-extension': '[mathjax]/../@mathjax/mathjax-bbm-font-extension',
+            'mathjax-bboldx-extension': "[mathjax]/../@mathjax/mathjax-bboldx-font-extension@4.1.0",
+            //- 'mathjax-dsfont-extension': '[mathjax]/../@mathjax/mathjax-dsfont-font-extension',
+            'mathjax-mhchem-extension': "[mathjax]/../@mathjax/mathjax-mhchem-font-extension@4.1.0"
+          }
+        },
+        output: {
+          font: 'mathjax-newcm',
+        },
+        tex: {
+          inlineMath: [['\\(', '\\)']],
+          displayMath: [['\\[', '\\]']],
+          processEnvironments: false,
+          tags: 'none',
+          macros: {"div":"\\divisionsymbol","Re":"\\mathord{\\mathfrak{R}}","Im":"\\mathord{\\mathfrak{I}}","R":"\\mathbb{R}","N":"\\mathbb{N}","Z":"\\mathbb{Z}","Q":"\\mathbb{Q}","C":"\\mathbb{C}","reals":"\\mathbb{R}","Reals":"\\mathbb{R}","natnums":"\\mathbb{N}","cnums":"\\mathbb{C}","Complex":"\\mathbb{C}","exist":"\\exists","and":"\\land","or":"\\lor","empty":"\\emptyset","degree":"^{\\circ}","Tau":"\\mathrm{T}","ang":"\\angle","infin":"\\infty","isin":"\\in","bold":"\\mathbf"},
+          packages: { '[+]': ["mhchem","physics","begingroup","bboldx"] }
+        },
+        chtml: {
+          scale: 1.1
+        },
+        options: {
+          enableMenu: true,
+          menuOptions: {
+            settings: {
+              enrich: false  // Turn off Braille and voice narration text automatic generation
+            }
+          },
+          renderActions: {
+            findScript: [10, doc => {
+              for (const node of document.querySelectorAll('script[type^="math/tex"]')) {
+                const display = !!node.type.match(/; *mode=display/)
+                const math = new doc.options.MathItem(node.textContent, doc.inputJax[0], display)
+                const text = document.createTextNode('')
+                node.parentNode.replaceChild(text, node)
+                math.start = {node: text, delim: '', n: 0}
+                math.end = {node: text, delim: '', n: 0}
+                doc.math.push(math)
+              }
+            }, '']
+          }
+        }
+      }
+
+      const script = document.createElement('script')
+      script.src = "/vendor/mathjax/4.1.0/mathjax/tex-mml-chtml.js"
+      script.id = 'MathJax-script'
+      script.async = true
+      document.head.appendChild(script)
+    } else {
+      MathJax.startup.document.state(0)
+      MathJax.texReset()
+      MathJax.typesetPromise()
+    }
+  }
+
+  btf.addGlobalFn('encrypt', loadMathjax, 'mathjax')
+  window.pjax ? loadMathjax() : window.addEventListener('load', loadMathjax)
+})()</script></div><script src="/js/history-today.js" defer></script><script src="/js/article-milestones.js" defer></script><canvas class="fireworks" mobile="false"></canvas><script src="https://cdn.jsdelivr.net/npm/butterfly-extsrc@1.1.6/dist/fireworks.min.js"></script><script defer="defer" id="fluttering_ribbon" mobile="true" src="https://cdn.jsdelivr.net/npm/butterfly-extsrc@1.1.6/dist/canvas-fluttering-ribbon.min.js"></script><script async data-pjax src="//busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js"></script><div id="local-search"><div class="search-dialog"><nav class="search-nav"><span class="search-dialog-title">搜索</span><i class="fas fa-spinner fa-pulse" id="loading-status" hidden="hidden"></i><button class="search-close-button"><i class="fas fa-times"></i></button></nav><div class="text-center" id="loading-database"><i class="fas fa-spinner fa-pulse"></i><span>  数据加载中</span></div><div class="local-search-input"><input placeholder="Please search here..." type="text"/></div><hr/><div id="local-search-results"></div><div class="ais-Pagination" id="local-search-pagination" style="display:none;"><ul class="ais-Pagination-list"></ul></div><div id="local-search-stats"></div></div><div id="search-mask"></div><script src="/js/search/local-search.js?v=5.5.5-b1"></script></div></div></body></html>
