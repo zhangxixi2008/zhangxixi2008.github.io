@@ -5,8 +5,8 @@
 <title>2026 博客年报 · zhangxixi</title>
 <style>
 *{box-sizing:border-box}
-:root{color-scheme:dark;--ink:#f2f5e9;--muted:#aab9ca;--mint:#8af5d2;--gold:#ffbe78;--rule:#334153}
-body{margin:0;background:radial-gradient(ellipse at 80% 5%,#153542,transparent 34%),#09131f;color:var(--ink);font:16px/1.8 system-ui,"PingFang SC","Microsoft Yahei",sans-serif;font-variant-numeric:tabular-nums}
+:root{color-scheme:light;--ink:#142f40;--muted:#435b6b;--mint:#00685f;--gold:#994206;--rule:#c7dcd9;--amber:#d87a14}
+body{margin:0;background:radial-gradient(ellipse 65% 660px at 83% 5%,#d6f6ef,transparent),radial-gradient(ellipse 55% 520px at 0 11%,#fff1d9,transparent),#fffefa;color:var(--ink);font:16px/1.8 system-ui,"PingFang SC","Microsoft Yahei",sans-serif;font-variant-numeric:tabular-nums}
 main,nav,footer{width:min(1100px,90%);margin:auto}
 nav,footer,.row{display:flex;align-items:center;justify-content:space-between;gap:1em;flex-wrap:wrap}
 nav,footer{padding:22px 0;font-size:14px}
@@ -26,20 +26,22 @@ figcaption{text-align:center;font-size:13px}
 .stats div{border-top:1px solid var(--rule);padding-top:12px;color:var(--muted);font-size:14px}
 b{display:block;font:500 clamp(28px,5vw,62px)/1.4 Georgia,serif;color:var(--ink)}
 button{font:inherit;border:1px solid var(--rule);background:transparent;border-radius:26px;padding:6px 16px;font-size:14px}
-button[aria-pressed=true]{background:var(--mint);color:#08151e}
+button:hover{border-color:var(--mint);background:#e4f7f1}
+:focus-visible{outline:3px solid var(--mint);outline-offset:4px}
+button[aria-pressed=true]{background:var(--mint);color:#fff}
 .tabs{display:flex;gap:6px}
 #bars{display:grid;grid-template-columns:repeat(12,1fr);gap:1%;margin:44px 0 18px}
 .bar{height:235px;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;font:14px monospace;gap:9px;color:var(--muted)}
-.bar i{background:linear-gradient(var(--mint),#205763);width:80%;border-radius:5px 5px 0 0;transition:height .55s}
-.bar.peak i{background:linear-gradient(var(--gold),#8c4c3a)}
+.bar i{background:linear-gradient(#058579,#7ed9c5);width:80%;border-radius:5px 5px 0 0;transition:height .55s}
+.bar.peak i{background:linear-gradient(var(--amber),#ffcf7d)}
 .peak{color:var(--gold)}
 #calendar{display:grid;grid-template-columns:repeat(6,1fr);gap:24px;margin:32px 0}
 .month{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;align-content:start}
 .month span{grid-column:1/-1;font-size:13px;margin-bottom:4px}
-.month i,.key i{aspect-ratio:1;border-radius:3px;background:#202e40}
+.month i,.key i{aspect-ratio:1;border-radius:3px;background:#e7efee}
 .key{font-size:12px;color:var(--muted);display:flex;align-items:center;gap:5px}
 .key i{width:13px}
-#end{text-align:center;background:radial-gradient(ellipse,#173844,transparent 70%)}
+#end{text-align:center;background:radial-gradient(ellipse,#dcf7ef,transparent 70%)}
 details{font-size:14px;margin:22px 0}
 summary{cursor:pointer}
 @media(max-width:780px){
@@ -52,8 +54,8 @@ header{grid-template-columns:1fr}figure{width:min(100%,440px);margin:auto}
 
 #years{margin-top:28px}
 .year{display:grid;grid-template-columns:4em 1fr 3em;align-items:center;margin:13px 0;font:16px monospace}
-.year i{display:block;height:16px;border-radius:0 12px 12px 0;background:#6098a6}
-.year:last-child i{background:var(--gold)}
+.year i{display:block;height:16px;border-radius:0 12px 12px 0;background:#3a998e}
+.year:last-child i{background:var(--amber)}
 .year span{text-align:right}
 
 #replay{width:100%;accent-color:var(--gold);cursor:ew-resize;margin:20px 0}
@@ -62,6 +64,28 @@ header{grid-template-columns:1fr}figure{width:min(100%,440px);margin:auto}
 @media(prefers-reduced-motion:no-preference){
 svg g{animation:rise 1.25s ease-out}
 @keyframes rise{from{opacity:0;transform:rotate(-15deg)}to{opacity:1;transform:rotate(0)}}
+}
+#topics{margin-top:26px}
+.topic{margin:0;border-top:1px solid var(--rule);font-size:16px}
+.topic summary{display:grid;grid-template-columns:7em 1fr 4em 4em 1em;gap:16px;align-items:center;padding:16px 0;color:var(--ink);list-style:none}
+.topic summary::-webkit-details-marker{display:none}
+.topic summary::after{content:'+';color:var(--mint);font-size:20px}
+.topic[open] summary::after{content:'−'}
+.topic summary:hover{color:var(--mint)}
+.topic summary span{text-align:right}
+.topic summary i{height:12px;background:#e5efeb;border-radius:8px;overflow:hidden}
+.topic summary i::before{content:'';display:block;width:var(--size);height:100%;background:var(--tone);border-radius:8px}
+.story{display:grid;grid-template-columns:1.5fr 1fr;gap:32px;align-items:center;background:linear-gradient(110deg,#eaf8f3,#fff6e6);border-radius:20px;padding:clamp(16px,3vw,32px);margin-bottom:22px}
+.story h3{color:var(--ink);font-size:clamp(19px,2.2vw,25px);line-height:1.5;margin-bottom:10px}
+.story a{display:inline-block;margin:12px 18px 0 0;color:var(--mint);font-size:14px;text-decoration:underline;text-underline-offset:4px}
+.story a:hover{color:var(--gold)}
+.mini{display:grid;grid-template-columns:repeat(12,1fr);gap:3px;align-items:end;font-size:12px;text-align:center}
+.mini i{display:block;margin:4px auto;width:75%;border-radius:3px;background:var(--tone)}
+.story figcaption{margin-top:12px}
+@media(max-width:780px){
+.topic summary{grid-template-columns:6em 1fr 3.5em 3.6em 1em;gap:6px;font-size:14px}
+.story{grid-template-columns:1fr;gap:22px;font-size:15px}
+.story figure{width:100%}
 }
 </style>
 <nav><a href="/">← zhangxixi 的博客</a><small>EXPLORE / 2026</small></nav>
@@ -80,14 +104,20 @@ svg g{animation:rise 1.25s ease-out}
 <div id="bars"></div><p aria-live="polite" id="caption"></p>
 <div class="stats" id="volume"></div>
 </section>
-<section><small>02 / RHYTHM</small>
+<section><small>02 / TOPICS</small>
+<h2>七个主题，十四篇选读</h2>
+<p id="topicLead"></p>
+<p>点开分类，看每个月写了几篇，再挑两篇读读。</p>
+<div id="topics"></div>
+</section>
+<section><small>03 / RHYTHM</small>
 <div class="row"><h2>把 365 天摊开看</h2><div class="key">每天篇数</div></div>
 <p id="rhythm"></p>
 <div id="calendar"></div>
 <p>每周从周一排到周日。金色代表当天至少发布 4 篇。</p>
 <div class="stats" id="records"></div>
 </section>
-<section><small>03 / ARCHIVE</small>
+<section><small>04 / ARCHIVE</small>
 <h2>在博客的第六年</h2>
 <p id="historyText"></p>
 <div id="years"></div>
@@ -104,11 +134,11 @@ svg g{animation:rise 1.25s ease-out}
 <p>谢谢你读到这里。我们在下一篇见。</p>
 <br><a href="/archives/2026/">翻阅这一年的文章 ↗</a></section>
 <details><summary>这些数字怎么算？</summary>
-按博客收录的公开文章原始日期统计（北京时间），包括保留原日期的迁入文章。更新旧文不重复计数。汉字统计 Markdown 正文中围栏代码块外的汉字，代码行统计围栏内的非空行，含伪代码和示例输出。连续发文按自然日计算。图表只使用汇总数据。</details>
+按博客收录的公开文章原始日期统计（北京时间），包括保留原日期的迁入文章。更新旧文不重复计数。汉字统计 Markdown 正文中围栏代码块外的汉字，代码行统计围栏内的非空行，含伪代码和示例输出。连续发文按自然日计算。年报按一级分类合并主题，未分类文章按标题与内容补分，每篇只计一次。主题条形以篇数最多的主题为基准，百分比占全年总篇数。展开后的小图按该主题的月峰值缩放。</details>
 <footer><a href="/">← 返回首页</a><a href="/milestones/">文章里程碑 →</a></footer>
 </main>
 <script>
-const { days, months, before, years } = {"days":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,3,0,0,0,0,0,0,0,0,1,0,0,0,0,0,1,3,0,0,0,0,0,3,0,0,0,0,0,0,4,2,0,0,0,0,0,0,0,0,0,0,0,0,0,6,0,2,2,6,2,0,0,0,0,0,0,0,0,2,2,8,5,2,1,7,2,5,2,1,4,1,0,1,0,2,2,4,0,3,3,3,3,3,3,0,2,7,1,4,5,3,3,6,4,2,2,5,1,2,0,0,0,1,2,0,0,0,2,1,2,0,0,0,0,0,3,4,3,2,1,0,0,1,4,1,2,0,0,1,2,3,2,0,1,0,0,1,4,0,2,0,0,0,2,0,1,0,0,2,0,2,3,1,0,4,1,1,1,2,1,3,1,1,0,1,0,3,0,1,4,0,0,0,0,1,0,0,0,0,0,2,2,0,0,0,1,0,0,0,0,0,0,2,1,2,3,0,0,0,1,3,1,0,3,1,1,1,3,1,2,1,1,2,1,1,3,3,0,0,0,0,1,1,2,2,1,0,3,2,4,1,2,4,2,2,2,4,4,4,1,2,1,2,2,2],"months":[{"posts":0,"han":0,"code":0},{"posts":0,"han":0,"code":0},{"posts":0,"han":0,"code":0},{"posts":1,"han":995,"code":0},{"posts":17,"han":10342,"code":197},{"posts":30,"han":7911,"code":1548},{"posts":82,"han":38918,"code":2952},{"posts":44,"han":21176,"code":365},{"posts":34,"han":3223,"code":714},{"posts":29,"han":7614,"code":1931},{"posts":31,"han":19345,"code":421},{"posts":58,"han":44416,"code":552}],"before":639,"years":{"2021":102,"2022":139,"2023":314,"2024":72,"2025":12,"2026":326}}
+const { days, months, before, years, topics } = {"days":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,3,0,0,0,0,0,0,0,0,1,0,0,0,0,0,1,3,0,0,0,0,0,3,0,0,0,0,0,0,4,2,0,0,0,0,0,0,0,0,0,0,0,0,0,6,0,2,2,6,2,0,0,0,0,0,0,0,0,2,2,8,5,2,1,7,2,5,2,1,4,1,0,1,0,2,2,4,0,3,3,3,3,3,3,0,2,7,1,4,5,3,3,6,4,2,2,5,1,2,0,0,0,1,2,0,0,0,2,1,2,0,0,0,0,0,3,4,3,2,1,0,0,1,4,1,2,0,0,1,2,3,2,0,1,0,0,1,4,0,2,0,0,0,2,0,1,0,0,2,0,2,3,1,0,4,1,1,1,2,1,3,1,1,0,1,0,3,0,1,4,0,0,0,0,1,0,0,0,0,0,2,2,0,0,0,1,0,0,0,0,0,0,2,1,2,3,0,0,0,1,3,1,0,3,1,1,1,3,1,2,1,1,2,1,1,3,3,0,0,0,0,1,1,2,2,1,0,3,2,4,1,2,4,2,2,2,4,4,4,1,2,1,2,2,2],"months":[{"posts":0,"han":0,"code":0},{"posts":0,"han":0,"code":0},{"posts":0,"han":0,"code":0},{"posts":1,"han":995,"code":0},{"posts":17,"han":10342,"code":197},{"posts":30,"han":7911,"code":1548},{"posts":82,"han":38918,"code":2952},{"posts":44,"han":21176,"code":365},{"posts":34,"han":3223,"code":714},{"posts":29,"han":7614,"code":1931},{"posts":31,"han":19345,"code":421},{"posts":58,"han":44416,"code":552}],"before":639,"years":{"2021":102,"2022":139,"2023":314,"2024":72,"2025":12,"2026":326},"topics":[{"name":"算法竞赛","heading":"「树状数组怎么被我忘光了？？？」","note":"六月的第一篇算法复习笔记就这样开场。往下翻，已经在讨论怎么用树状数组维护 Trie 的子树。到了 12 月 31 日，Daily Practice 写到了第 33 篇，光是计数就列了六组问题。","counts":[0,0,0,0,0,13,17,8,6,13,9,24],"links":[{"label":"树状数组","href":"/post/28f416cb.html"},{"label":"组合计数基础","href":"/post/1781646150.html"}]},{"name":"数学","heading":"一个极限，两种笔记","note":"课堂笔记用 ε 和 δ 写下函数极限的定义。翻到做题简记，第一题就先圈出自己算错的那一步，再试着取绝对值，用夹逼定理把极限求出来。两篇并排读，连绕过的弯都还在。","counts":[0,0,0,0,0,3,17,4,13,9,6,8],"links":[{"label":"函数极限的定义","href":"/post/4177061794.html"},{"label":"极限做题简记","href":"/post/3656669980.html"}]},{"name":"物理","heading":"钟摆里的一个字母","note":"振动那一章从频率、周期和一条余弦曲线讲起。到了作业小结，物理摆的公式旁多了一句提醒，别把 h 认错了，它量的是转轴到重心的距离。复习时，最值得再看一眼的往往就是这行小字。","counts":[0,0,0,0,0,0,10,1,7,6,10,4],"links":[{"label":"简谐振动","href":"/post/732821164.html"},{"label":"振动与波作业小结","href":"/post/1369520392.html"}]},{"name":"编程与 AI","heading":"让程序检查程序","note":"七月写 Haskell，把函数当参数传给另一个函数。十二月的课程项目里，Python 拿着真值表逐项检查生成的 Verilog，找到反例就让模型重写。这回，程序也当上了批改员。","counts":[0,0,0,0,6,9,14,6,5,1,6,4],"links":[{"label":"Haskell 高阶函数","href":"/post/2602512244.html"},{"label":"VerilogAgent","href":"/post/1724567829.html"}]},{"name":"电路与芯片","heading":"为了算出 25，先搭一颗 CPU","note":"十二月，给与非门接上一个非门，得到了与门。到了 12 月 31 日，换一段机器码，同一套电路就能算出 1 + 3 + 5 + 7 + 9。中间最费时间的一个小插曲，是把指令的几根线分错了。","counts":[0,0,0,0,1,0,5,3,2,0,0,13],"links":[{"label":"从晶体管到逻辑门","href":"/post/1826637735.html"},{"label":"我的第一个 sCPU","href":"/post/277514730.html"}]},{"name":"建站与工具","heading":"给旧文章多开几扇门","note":"五月搬到 Hexo，第一篇照例叫 Hello World。十二月，分类页、历史上的今天和文章里程碑陆续登场。于是，找一篇旧文可以凭主题，凭日期，甚至凭它是第几百篇。","counts":[0,0,0,0,3,5,9,0,0,0,0,5],"links":[{"label":"Hello World","href":"/post/4a17b156.html"},{"label":"博客新功能开发","href":"/post/1109473603.html"}]},{"name":"阅读与见闻","heading":"从都江堰到港珠澳大桥","note":"一次在试卷上读到《都江堰》，后来找来整本《文化苦旅》。隔了一个月，讲座笔记里又出现了港珠澳大桥。一篇读书札记，一份工程讲座笔记，写的都是人怎样与水打交道。","counts":[0,0,0,1,7,0,10,22,1,0,0,0],"links":[{"label":"《文化苦旅》读书札记","href":"/post/485048191.html"},{"label":"港珠澳大桥讲座","href":"/post/723255592.html"}]}]}
 const $ = id => document.getElementById(id)
 const fmt = n => n.toLocaleString('zh-CN')
 const sum = key => months.reduce((n, m) => n + m[key], 0)
@@ -117,7 +147,7 @@ const md = i => (date(i).getUTCMonth()+1) + '月' + date(i).getUTCDate() + '日'
 const total = sum('posts')
 const active = days.filter(Boolean).length
 const best = Math.max(...days)
-const colors = ['#202e40','#326576','#53b5ac','#8af5d2','#ffbe78']
+const colors = ['#e7efee','#9cdcca','#40b29e','#00766b','#df851b']
 const color = n => colors[Math.min(4,n)]
 function stats(id, items) {
   $(id).innerHTML = items.map(([n, label]) => '<div><b>'+fmt(n)+'</b>'+label+'</div>').join('')
@@ -125,6 +155,28 @@ function stats(id, items) {
 $('total').textContent = total
 $('intro').textContent = md(days.findIndex(Boolean))+'，今年的第一篇出现在归档里。到年末，已有 '+active+' 天留下了新文章。'
 stats('volume', [[total,'篇文章'],[sum('han'),'个汉字'],[sum('code'),'行代码块内容']])
+const ranked = topics.map(t => ({...t, count:t.counts.reduce((a,b)=>a+b,0)}))
+  .sort((a,b) => b.count-a.count)
+const combined = ranked[0].count + ranked[1].count
+$('topicLead').textContent = ranked[0].name+'和'+ranked[1].name+'合计 '+combined+' 篇，占全年 '+(100*combined/total).toFixed(1)+'%。'
+const palette = ['#00766b','#39958b','#4684ae','#8972b1','#cc7943','#bf6882','#9a832a']
+ranked.forEach((t,i) => {
+  const row = document.createElement('details')
+  row.className='topic'
+  row.open=i===0
+  row.style.setProperty('--tone',palette[i])
+  row.style.setProperty('--size',100*t.count/(ranked[0].count||1)+'%')
+  const peak=Math.max(...t.counts)
+  const mini=t.counts.map((n,m) =>
+    '<div>'+n+'<i style="height:'+Math.max(1,68*n/(peak||1))+'px"></i>'+(m+1)+'</div>').join('')
+  const links=t.links.filter(Boolean).map(link =>
+    '<a href="'+link.href+'">'+link.label+' ↗</a>').join('')
+  row.innerHTML='<summary><em style="font-style:normal;font-weight:600">'+t.name+'</em><i></i><span>'+t.count+' 篇</span><span>'+
+    (100*t.count/total).toFixed(1)+'%</span></summary>'+
+    '<div class="story"><div><h3>'+t.heading+'</h3><p>'+t.note+'</p>'+links+'</div>'+
+    '<figure><div class="mini">'+mini+'</div><figcaption>1 至 12 月 · 每月发文篇数</figcaption></figure></div>'
+  $('topics').append(row)
+})
 const bars = months.map((_, i) => {
   const bar = document.createElement('div')
   bar.className = 'bar'
@@ -158,7 +210,7 @@ months.forEach((m, j) => {
   $('calendar').append(month)
   const count = new Date(Date.UTC(2026,j+1,0)).getUTCDate()
   const r=42+j*17
-  rings+='<circle r="'+r+'" fill="none" stroke="#36515c" stroke-width=".8"/>'
+  rings+='<circle r="'+r+'" fill="none" stroke="#9accc3" stroke-width=".8"/>'
   for(let day=0;day<count;day++,index++){
     const n=days[index]
     streak=n?streak+1:0
@@ -170,10 +222,10 @@ months.forEach((m, j) => {
     month.append(cell)
     const angle=2*Math.PI*day/count
     const x=r*Math.sin(angle), y=-r*Math.cos(angle)
-    dots+='<circle cx="'+x.toFixed(2)+'" cy="'+y.toFixed(2)+'" r="'+(n?Math.min(7,2+n):1.2)+'" fill="'+(n>3?colors[4]:n?'#8af5d2':'#4a6670')+'"><title>'+cell.title+'</title></circle>'
+    dots+='<circle cx="'+x.toFixed(2)+'" cy="'+y.toFixed(2)+'" r="'+(n?Math.min(7,2+n):1.2)+'" fill="'+(n>3?colors[4]:n?'#00766b':'#80afa9')+'"><title>'+cell.title+'</title></circle>'
   }
 })
-document.querySelector('svg').innerHTML=rings+'<g>'+dots+'</g><text fill="#ffbe78" text-anchor="middle" y="6" font-family="Georgia" font-size="20">2026</text>'
+document.querySelector('svg').innerHTML=rings+'<g>'+dots+'</g><text fill="var(--gold)" text-anchor="middle" y="6" font-family="Georgia" font-size="20">2026</text>'
 $('rhythm').textContent=md(days.indexOf(best))+'，一天写下 '+best+' 篇。最长的一次连续更新，从 '+md(last-longest+1)+' 一直写到 '+md(last)+'。'
 stats('records',[[active,'个发文日'],[longest,'天连续更新'],[(total/active).toFixed(2),'篇 / 发文日']])
 const cumulative=[]
